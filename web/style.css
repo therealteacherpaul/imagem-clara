@@ -44,3 +44,31 @@ a{color:#175845}
 .error{color:#8e2621;background:#f8efec;padding:8px 10px;border-radius:7px;font-size:.9rem}
 footer{font-size:.82rem;color:var(--muted);padding:20px 0 30px}
 @media(max-width:730px){.panels{grid-template-columns:1fr}.intro{padding-top:32px}.frame{padding:0 15px}.panel{padding:16px}}
+
+/* Biblioteca, ajuda e guia de primeiro acesso */
+.mast-links{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap}
+.mast-links a{color:#e3f3da;font-size:.82rem;font-weight:650;text-underline-offset:3px}
+.mast-links button{background:transparent;border-color:#a4c2a7;padding:6px 10px;font-size:.8rem}
+.mast :focus-visible{outline-color:#d7eea7}
+.example-library{margin:0 0 17px}
+.example-library h3,.about h3{font-size:.94rem;margin:0}
+.example-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.example-card:not(:disabled),.example-card:disabled{display:flex;flex-direction:column;text-align:left;gap:2px;background:#fafbf8;color:#152c25;border:1px solid #bdcebd;padding:4px 4px 6px;min-width:0}
+.example-card:not(:disabled):hover{border-color:#34745e;background:#eff6ed}
+.example-card[aria-pressed="true"]{box-shadow:0 0 0 1px #246653;border-color:#246653;background:#ebf5e9}
+.example-card:disabled{opacity:.7}
+.example-card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:5px}
+.example-title{padding:0 3px;font-size:.8rem;line-height:1.23}
+.example-kind{padding:0 3px;font-size:.7rem;color:var(--muted);font-weight:550}
+.about{margin-top:18px;scroll-margin-top:12px}
+.about>p{margin:5px 0 15px;color:var(--muted)}
+.about-columns{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.about-columns>div{padding:12px;border:1px solid var(--line);border-radius:10px;background:#fafbf8}
+.about ul{margin:7px 0 0;padding-left:19px}
+.about li,.steps li{margin-bottom:6px}
+.quick-guide{width:min(calc(100% - 28px),480px);max-height:calc(100% - 28px);padding:0;color:inherit;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 42px #123c3460}
+.quick-guide::backdrop{background:#102b23ad}
+.guide-body{padding:22px}
+.steps{padding-left:23px;margin:13px 0}
+.guide-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
+@media(max-width:500px){.about-columns{grid-template-columns:1fr}.mast-inner{padding-block:10px}.mast-links{gap:5px 10px}.example-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

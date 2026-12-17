@@ -1,0 +1,13 @@
+import { writeFile } from 'node:fs/promises';
+import sharp from 'sharp';
+
+const illustrations = {
+  laranja: ['#fae9cf', '#e8b367', '<circle cx="320" cy="208" r="97" fill="#ed861f" stroke="#b64a18" stroke-width="5"/><path d="M320 111C314 57 377 48 405 62C389 104 353 122 320 111Z" fill="#327250"/><path d="M317 111L344 74" stroke="#2d513f" stroke-width="5" stroke-linecap="round"/><path d="M258 195c7-30 19-45 42-53" fill="none" stroke="#ffb550" stroke-width="9" stroke-linecap="round"/>'],
+  'livro-azul': ['#e4edf5', '#9fb9d4', '<g transform="rotate(-13 320 200)"><rect x="218" y="101" width="211" height="200" rx="15" fill="#1b446d"/><rect x="239" y="112" width="195" height="177" rx="11" fill="#f9ebd8"/><rect x="213" y="84" width="224" height="181" rx="14" fill="#3878a9" stroke="#205479" stroke-width="5"/><path d="M241 91v168" stroke="#224e77" stroke-width="5"/><rect x="278" y="124" width="112" height="57" rx="6" fill="#d9e8ee"/><path d="M302 146h63m-55 14h48" stroke="#5083a6" stroke-width="4" stroke-linecap="round"/></g>'],
+  'blocos-coloridos': ['#eee8fb', '#c6afdf', '<rect x="151" y="207" width="116" height="86" rx="11" fill="#cf513d" stroke="#9a362e" stroke-width="5"/><rect x="266" y="227" width="116" height="66" rx="11" fill="#2e75af" stroke="#245a83" stroke-width="5"/><rect x="376" y="247" width="108" height="46" rx="11" fill="#e4a927" stroke="#9f701c" stroke-width="5"/><path d="M200 204l55-88 56 88z" fill="#4a8947" stroke="#2f6637" stroke-width="5" stroke-linejoin="round"/><circle cx="341" cy="188" r="36" fill="#9465b1" stroke="#693b86" stroke-width="5"/>'],
+  'lapis-e-papel': ['#e4eee6', '#a7c3b5', '<g transform="rotate(-8 310 204)"><rect x="195" y="91" width="219" height="226" rx="8" fill="#fffaf0" stroke="#a8b8ab" stroke-width="4"/><path d="M224 141h158m-158 28h158m-158 28h158m-158 28h158m-158 28h158m-158 28h158" stroke="#ccd9d2" stroke-width="3"/></g><g transform="rotate(33 423 199)"><rect x="414" y="107" width="25" height="169" rx="3" fill="#eeb437" stroke="#af7a25" stroke-width="4"/><path d="M414 274l13 32 12-32z" fill="#f1cb96" stroke="#af7a25" stroke-width="3"/><path d="M423 296l4 10 4-10z" fill="#333"/><rect x="413" y="88" width="27" height="24" rx="5" fill="#d96771"/></g>'],
+};
+for (const [name, [background, surface, body]] of Object.entries(illustrations)) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400"><rect width="640" height="400" fill="${background}"/><ellipse cx="320" cy="315" rx="218" ry="39" fill="${surface}" opacity=".6"/>${body}</svg>`;
+  await writeFile(new URL(`../${name}.png`, import.meta.url), await sharp(Buffer.from(svg)).png().toBuffer());
+}

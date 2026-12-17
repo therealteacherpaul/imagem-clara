@@ -32,7 +32,29 @@ with sync_playwright() as playwright:
     page = context.new_page()
     page.on("pageerror", lambda err: errors.append(str(err)))
     page.goto(a.base, wait_until="networkidle")
-    page.get_by_label("Arquivo da imagem").set_input_files("examples/cafe.png")
+    panel = page.get_by_role("dialog", name="Tua primeira descrição")
+    panel.wait_for(state="visible")
+    page.screenshot(path=a.out / "guia-primeiro-acesso.png")
+    panel.get_by_role("button", name="Pular guia").click()
+    panel.wait_for(state="hidden")
+    page.reload(wait_until="networkidle")
+    assert not panel.is_visible()
+    page.get_by_role("button", name="Guia rápido").click()
+    panel.wait_for(state="visible")
+    page.keyboard.press("Escape")
+    panel.wait_for(state="hidden")
+    assert page.get_by_role("button", name="Guia rápido").evaluate("(element) => element === document.activeElement")
+    page.get_by_role("link", name="Sobre e como usar").click()
+    page.get_by_role("heading", name="O que não faz").wait_for()
+    cards = page.locator(".example-card")
+    assert cards.count() == 6
+    for card in cards.all():
+        card.click()
+        page.get_by_alt_text("Prévia do arquivo escolhido").wait_for()
+        assert card.get_attribute("aria-pressed") == "true"
+    page.get_by_role("button", name="Xícara de café").click()
+    page.get_by_alt_text("Prévia do arquivo escolhido").wait_for()
+    assert page.get_by_text("Imagem selecionada: Xícara de café", exact=True).is_visible()
     page.get_by_role("button", name="Gerar descrição e tradução").click()
     page.get_by_label("Tradução editável").wait_for(timeout=120_000)
     original = page.locator("[lang=en]").inner_text()
@@ -60,10 +82,23 @@ with sync_playwright() as playwright:
     page.get_by_label("O que tu queres saber?").select_option("posicao")
     page.get_by_role("button", name="Consultar base").click()
     page.get_by_text("SEM REGISTRO PARA ESTA CONSULTA", exact=True).wait_for()
+    # A photo supplied by the user replaces the example and disappears on reload.
+    page.get_by_label("Arquivo da imagem").set_input_files("examples/chelsea.png")
+    page.get_by_text("Imagem selecionada: chelsea.png", exact=True).wait_for()
+    assert not page.get_by_label("Tradução editável").is_visible()
+    assert page.locator('.example-card[aria-pressed="true"]').count() == 0
+    page.get_by_role("button", name="Gerar descrição e tradução").click()
+    page.get_by_label("Tradução editável").wait_for(timeout=120_000)
+    assert page.locator("[lang=en]").inner_text() != original
+    page.reload(wait_until="networkidle")
+    assert not page.get_by_alt_text("Prévia do arquivo escolhido").is_visible()
+    assert not page.get_by_label("Tradução editável").is_visible()
+    assert page.evaluate("Object.keys(localStorage)") == ["imagem-clara.guia-v1"]
     assert not errors, errors
     small = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
     if a.loopback_only: small.route("**/*", guard)
     small.goto(a.base)
+    small.get_by_role("button", name="Pular guia").click()
     assert small.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
     small.screenshot(path=a.out / "mobile.png", full_page=True)
     assert not external, external
@@ -71,6 +106,8 @@ with sync_playwright() as playwright:
         "image": "examples/cafe.png", "original": original, "automaticTranslation": raw,
         "editedForAudio": "Uma xícara de café sobre uma mesa.", "wavDecoded": True,
         "contextChange": ["ATV-01", "DEC-01"], "noHit": True, "mobileNoHorizontalOverflow": True,
+        "fixedExamples": 6, "firstRunGuideCanBeDismissedAndReopened": True,
+        "uploadedPhotoNotRestoredAfterReload": True,
         "browserVersion": browser.version, "browserErrors": errors,
         "browserLoopbackOnly": a.loopback_only, "externalPageRequests": external,
     }, ensure_ascii=False, indent=2) + "\n")

@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './style.css';
+import { examples } from './examples.mjs';
 
 async function request(path, init) {
   const response = await fetch(path, init);
@@ -30,7 +31,57 @@ function PanelTitle({ number, title, subtitle }) {
     <h2>{title}</h2><p>{subtitle}</p></div></header>;
 }
 
+const GUIDE_KEY = 'imagem-clara.guia-v1';
+
+function QuickGuide({ dialog, onClose }) {
+  return <dialog ref={dialog} className="quick-guide" aria-labelledby="guide-title" onClose={onClose}>
+    <div className="guide-body">
+      <p className="eyebrow">PRIMEIROS PASSOS</p>
+      <h2 id="guide-title">Tua primeira descrição</h2>
+      <ol className="steps">
+        <li><strong>Escolhe uma imagem.</strong> Usa um exemplo pronto ou envia uma foto JPEG/PNG de até 8 MB.</li>
+        <li><strong>Gera e confere o texto.</strong> O app descreve a imagem em inglês e traduz o rascunho para português. Corrige o que não bate com a foto.</li>
+        <li><strong>Ouve ou baixa o áudio.</strong> A voz lê o texto em português depois da tua revisão.</li>
+      </ol>
+      <p className="subtle">A IA pode inventar detalhes. A consulta de orientação é separada e depende do contexto que tu selecionares.</p>
+      <form method="dialog" className="guide-actions">
+        <button type="submit" autoFocus>Começar</button>
+        <button type="submit" className="secondary">Pular guia</button>
+      </form>
+    </div>
+  </dialog>;
+}
+
+function About() {
+  return <section id="sobre" className="panel about" aria-labelledby="about-title">
+    <h2 id="about-title">Sobre e como usar</h2>
+    <p>O Imagem Clara ajuda a preparar descrições para materiais didáticos. Ele gera um rascunho que tu podes revisar antes de usar em aula.</p>
+    <div className="about-columns">
+      <div>
+        <h3>O que faz</h3>
+        <ul>
+          <li>Traz seis imagens prontas na biblioteca. Também podes usar uma foto tua na sessão, sem adicioná-la à biblioteca.</li>
+          <li>Descreve em inglês, traduz para português e gera um áudio do texto que tu revisares.</li>
+          <li>Consulta orientações e fontes de acordo com o contexto da aula e a pergunta que tu escolheres.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>O que não faz</h3>
+        <ul>
+          <li>Não garante que a descrição esteja certa: pode trocar cores, omitir coisas ou inventar detalhes.</li>
+          <li>Não identifica a foto para buscar uma ficha. A consulta ao catálogo funciona independentemente da imagem.</li>
+          <li>Não arquiva fotos enviadas, não aprende com elas e não certifica a acessibilidade do material.</li>
+        </ul>
+      </div>
+    </div>
+  </section>;
+}
+
 function App() {
+  const dialog = useRef(null);
+  const guideTrigger = useRef(null);
+  const fileInput = useRef(null);
+  const [activeExample, setActiveExample] = useState('');
   const [file, setFile] = useState(null);
   const preview = useObjectUrl(file);
   const [result, setResult] = useState(null);
@@ -54,10 +105,40 @@ function App() {
     return () => { alive = false; };
   }, []);
 
+  useEffect(() => {
+    let seen = false;
+    try { seen = localStorage.getItem(GUIDE_KEY) === '1'; } catch { /* storage may be unavailable */ }
+    if (!seen && dialog.current && !dialog.current.open) dialog.current.showModal();
+  }, []);
+
+  function closeGuide() {
+    try { localStorage.setItem(GUIDE_KEY, '1'); } catch { /* nothing else is persisted */ }
+    guideTrigger.current?.focus();
+  }
+
+  function resetPhoto() {
+    setResult(null); setDraft(''); setAudio(null); setFile(null); setPhotoError('');
+    setActiveExample('');
+  }
+
+  async function chooseExample(example) {
+    if (stage) return;
+    resetPhoto();
+    if (fileInput.current) fileInput.current.value = '';
+    setStage('exemplo');
+    try {
+      const response = await request(example.url);
+      const blob = await response.blob();
+      setFile(new File([blob], example.file, { type: 'image/png' }));
+      setActiveExample(example.file);
+    } catch { setPhotoError('Não consegui abrir o exemplo. Tenta de novo ou envia uma foto tua.'); }
+    finally { setStage(''); }
+  }
+
   function selectFile(event) {
     const selected = event.target.files?.[0];
     if (!selected) return;
-    setResult(null); setDraft(''); setAudio(null); setFile(null); setPhotoError('');
+    resetPhoto();
     const type = selected.type || (/\.png$/i.test(selected.name) ? 'image/png' : /\.jpe?g$/i.test(selected.name) ? 'image/jpeg' : '');
     if (!['image/jpeg', 'image/png'].includes(type) || selected.size > 8 * 1024 * 1024) {
       setPhotoError('Escolha uma imagem JPEG ou PNG de até 8 MB.');
@@ -98,8 +179,12 @@ function App() {
   return <>
     <header className="mast"><div className="frame mast-inner">
       <a className="wordmark" href="/" aria-label="Imagem Clara, início"><span className="mark" aria-hidden="true">◉</span>Imagem Clara</a>
-      <span className="local">Modo local · CPU</span>
+      <nav className="mast-links" aria-label="Ajuda">
+        <a href="#sobre">Sobre e como usar</a>
+        <button type="button" ref={guideTrigger} onClick={() => dialog.current?.showModal()}>Guia rápido</button>
+      </nav>
     </div></header>
+    <QuickGuide dialog={dialog} onClose={closeGuide} />
     <main className="frame">
       <section className="intro" aria-labelledby="title">
         <p className="eyebrow">IA GENERATIVA APLICADA À EDUCAÇÃO</p>
@@ -109,10 +194,24 @@ function App() {
       <div className="panels">
         <section className="panel" aria-label="Descrição e áudio da imagem">
           <PanelTitle number="01" title="Descrever a foto" subtitle="A IA faz um rascunho. Tu podes revisar antes de ouvir." />
+          <section className="example-library" aria-labelledby="library-title">
+            <h3 id="library-title">Biblioteca de exemplos</h3>
+            <p className="subtle">Escolhe uma imagem pronta ou envia uma foto tua logo abaixo.</p>
+            <div className="example-grid">
+              {examples.map(example => <button type="button" className="example-card" key={example.file}
+                aria-pressed={activeExample === example.file} disabled={!!stage} onClick={() => chooseExample(example)}>
+                <img src={example.url} alt="" width="160" height="90" loading="lazy" />
+                <span className="example-title">{example.title}</span>
+                <span className="example-kind">{example.kind}</span>
+              </button>)}
+            </div>
+          </section>
           <label className="inputlabel" htmlFor="photo">Arquivo da imagem</label>
-          <input id="photo" type="file" accept="image/jpeg,image/png" onChange={selectFile} disabled={!!stage} aria-describedby="file-note" />
-          <p id="file-note" className="subtle">JPEG ou PNG · até 8 MB · a foto não é arquivada.</p>
+          <input id="photo" ref={fileInput} type="file" accept="image/jpeg,image/png" onChange={selectFile} disabled={!!stage} aria-describedby="file-note" />
+          <p id="file-note" className="subtle">JPEG ou PNG · até 8 MB · só nesta sessão; a foto não é arquivada.</p>
+          {stage === 'exemplo' && <p className="state" role="status">Abrindo o exemplo.</p>}
           {preview && <img className="preview" src={preview} alt="Prévia do arquivo escolhido" />}
+          {file && <p className="subtle" role="status">Imagem selecionada: {activeExample ? examples.find(e => e.file === activeExample)?.title : file.name}</p>}
           <button type="button" disabled={!file || !!stage} onClick={describe}>Gerar descrição e tradução</button>
           {stage === 'descrição' && <p className="state" role="status">Analisando e traduzindo. A primeira execução pode levar mais tempo.</p>}
           {result && <div className="outputs">
@@ -151,7 +250,8 @@ function App() {
           {guideError && <p role="alert" className="error">{guideError}</p>}
         </section>
       </div>
-      <footer>Protótipo acadêmico · A descrição é um rascunho e não certifica acessibilidade.</footer>
+      <About />
+      <footer>Modo local · CPU · Protótipo acadêmico · A descrição é um rascunho e não certifica acessibilidade.</footer>
     </main>
   </>;
 }

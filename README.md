@@ -12,6 +12,12 @@ Uma imagem pode servir pra ensinar algo, complementar uma explicação ou só de
 
 ## Como testar
 
+### Primeiro acesso
+
+O guia rápido explica como escolher uma imagem, revisar o rascunho e ouvir o áudio. Ele pode ser pulado e reaberto. A [biblioteca inclui seis exemplos](examples/README.md): duas fotos e quatro ilustrações. Também podes usar uma foto tua sem guardá-la na biblioteca; a foto desaparece ao recarregar. O navegador guarda apenas a indicação de que o guia foi visto.
+
+Em **Sobre e como usar**, explico os limites: o modelo pode errar ou inventar detalhes. A consulta ao catálogo depende do contexto e da pergunta, não de um objeto identificado na imagem.
+
 ### Docker Compose
 
 Requisitos: Docker Engine com Compose v2, espaço para build e conexão à internet **na primeira preparação**. Os modelos não vão para um provedor de inferência. A interface abre apenas no próprio computador.
