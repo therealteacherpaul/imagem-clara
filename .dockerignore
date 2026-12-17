@@ -1,0 +1,8 @@
+.git
+node_modules
+.runtime
+dist
+.venv
+.env
+**/__pycache__
+deliverables

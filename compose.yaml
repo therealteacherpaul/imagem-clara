@@ -1,0 +1,45 @@
+name: imagem-clara
+services:
+  models:
+    build:
+      context: .
+      dockerfile: tts/Dockerfile
+      target: downloader
+    volumes:
+      - models:/models
+    restart: "no"
+  tts:
+    build:
+      context: .
+      dockerfile: tts/Dockerfile
+      target: voice
+    depends_on:
+      models:
+        condition: service_completed_successfully
+    volumes:
+      - models:/models:ro
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:5001/health', timeout=2)"]
+      interval: 10s
+      timeout: 4s
+      retries: 8
+      start_period: 10s
+  app:
+    build: .
+    depends_on:
+      models:
+        condition: service_completed_successfully
+      tts:
+        condition: service_healthy
+    volumes:
+      - models:/models:ro
+    ports:
+      - "127.0.0.1:${IMAGEM_PORT:-3000}:3000"
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+      start_period: 10s
+volumes:
+  models:

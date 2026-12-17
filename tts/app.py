@@ -6,7 +6,7 @@ import os
 import wave
 
 from flask import Flask, Response, jsonify, request
-from piper import PiperVoice
+from piper_tts import PiperVoice
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 8192
