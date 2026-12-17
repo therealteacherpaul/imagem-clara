@@ -48,3 +48,7 @@ Os tempos vêm de uma execução, com duas imagens; use-os como linha de base, n
 O teste de bloqueio usa um interceptador de sockets em espaço de usuário e roteamento do Playwright. Confirma que a primeira preparação é suficiente para esse fluxo sem endpoints de inferência, mas **não substitui** o teste físico com a rede desligada em Docker no Mac. Registros: [falhas](evidencias/resilience.json), [rede](evidencias/loopback-guard.json), [navegador](evidencias/browser-loopback.json).
 
 A disponibilidade binária dos serviços em **ARM64** foi conferida à parte, sem executar containers: [migração](migracao-mac.md) e [manifests e wheels](evidencias/arm64-preflight.json).
+
+## Gravação técnica
+
+[Captura real do navegador (34 s)](evidencias/demo-tecnica.mp4), sem narração. O áudio que se ouve é o WAV produzido pelo próprio serviço de voz. A sequência inclui upload novo, legenda, tradução, edição, áudio, troca de contexto e consulta sem ficha. [Marcações de tempo](evidencias/demo-timeline.json). A captura é evidência técnica, não substitui o pitch acadêmico.

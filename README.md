@@ -2,7 +2,7 @@
 
 Webapp local que transforma uma imagem didática em **descrição em inglês, tradução editável em português e áudio em PT-BR**. Uma segunda área consulta orientações de acessibilidade de acordo com a função da imagem no material.
 
-[Como testar](#como-testar) · [Arquitetura](#arquitetura) · [Modelos e fontes](docs/modelos-e-fontes.md) · [Evidências e limites](docs/validacao.md) · [Levar pro Mac](docs/migracao-mac.md)
+[Como testar](#como-testar) · [Arquitetura](#arquitetura) · [Modelos e fontes](docs/modelos-e-fontes.md) · [Evidências e limites](docs/validacao.md) · [Demo técnica (34 s)](docs/evidencias/demo-tecnica.mp4) · [Levar pro Mac](docs/migracao-mac.md)
 
 ![Imagem Clara em execução: foto do café, descrição em inglês, revisão em português, player de áudio e consulta de orientação com fonte](docs/evidencias/interface.png)
 

@@ -1,0 +1,18 @@
+{
+  "kind": "real Chromium screencast",
+  "containsNarration": false,
+  "audio": "real WAV downloaded from the running app; synced to playback",
+  "framesCaptured": 36,
+  "durationSeconds": 33.764,
+  "timelineSeconds": {
+    "upload": 2.167,
+    "request_description": 4.028,
+    "model_result": 9.902,
+    "human_edit": 14.077,
+    "play_audio": 17.342,
+    "activity_guidance": 21.628,
+    "decorative_guidance": 26.17,
+    "not_found": 30.255,
+    "end": 33.764
+  }
+}
