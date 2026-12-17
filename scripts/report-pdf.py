@@ -20,6 +20,7 @@ p.add_argument("--cup-photos", nargs=2, type=Path, metavar=("PRETA", "BRANCA"),
                help="Arquivos privados opcionais para a comparação das duas xícaras.")
 p.add_argument("--cup-screenshots", nargs=2, type=Path, metavar=("PRETA", "BRANCA"),
                help="Prints privados opcionais da execução no navegador.")
+p.add_argument("--corrected-screenshot", type=Path, help="Print opcional da revisão manual no app.")
 a = p.parse_args()
 for face, file in zip(("body", "strong"), a.font_names):
     pdfmetrics.registerFont(TTFont(face, str(a.fonts / file)))
@@ -117,6 +118,13 @@ if a.cup_screenshots:
                           mount("Teste 2. Xícara branca e azul: descrita como um prato de comida.", "small")]], colWidths=[251, 251])
     table.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("ALIGN", (0, 0), (-1, 0), "CENTER")]))
     story.append(table)
+if a.corrected_screenshot:
+    story.extend([PageBreak(), mount("Apêndice · Revisão do teste 2", "h"),
+                  mount("A descrição original, “a plate of food on a table”, continuou visível. Corrigi apenas o campo editável em português para “Uma xícara branca e azul com café, sobre um pires.” e gerei o áudio com o texto revisado."),
+                  KeepTogether([
+                      Image(str(a.corrected_screenshot), width=470, height=555, kind="proportional"),
+                      Spacer(1, 5),
+                      mount("Teste 2 após revisão manual. O player mostra o áudio gerado em português.", "small")])])
 dest = Path(a.out)
 dest.parent.mkdir(parents=True, exist_ok=True)
 doc = SimpleDocTemplate(str(dest), pagesize=A4, leftMargin=44, rightMargin=44, topMargin=43, bottomMargin=55,
