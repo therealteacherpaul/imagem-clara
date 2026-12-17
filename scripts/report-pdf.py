@@ -1,4 +1,4 @@
-"""Export the academic draft from its versioned source (reportlab required)."""
+"""Export the academic delivery PDF from its versioned source (reportlab required)."""
 import argparse
 from pathlib import Path
 import re
@@ -8,13 +8,14 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import SimpleDocTemplate, Paragraph, PageBreak, Spacer, Table, TableStyle, Image
+from reportlab.platypus import SimpleDocTemplate, Paragraph, PageBreak, Spacer, Image, KeepTogether
 
 p = argparse.ArgumentParser()
-p.add_argument("--out", default="deliverables/Imagem Clara - relatorio para revisao.pdf")
+p.add_argument("--out", default="deliverables/Imagem Clara - Relatório de entrega.pdf")
 p.add_argument("--fonts", type=Path, default=Path("/usr/share/fonts/truetype/liberation"))
+p.add_argument("--font-names", nargs=2, default=["LiberationSans-Regular.ttf", "LiberationSans-Bold.ttf"])
 a = p.parse_args()
-for face, file in [("body", "LiberationSans-Regular.ttf"), ("strong", "LiberationSans-Bold.ttf")]:
+for face, file in zip(("body", "strong"), a.font_names):
     pdfmetrics.registerFont(TTFont(face, str(a.fonts / file)))
 pdfmetrics.registerFontFamily("body", normal="body", bold="strong", italic="body", boldItalic="strong")
 deep = colors.HexColor("#143B32")
@@ -52,7 +53,7 @@ def footer(canvas, doc):
     w, _ = A4
     canvas.setStrokeColor(light); canvas.line(44, 42, w-44, 42)
     canvas.setFont("body", 8.5); canvas.setFillColor(muted)
-    canvas.drawString(44, 28, "Imagem Clara   ·   Documento teórico para revisão")
+    canvas.drawString(44, 28, "Imagem Clara   ·   Relatório de entrega")
     canvas.drawRightString(w-44, 28, str(doc.page))
 
 body = Path("docs/relatorio-teorico.md").read_text(encoding="utf-8")
@@ -61,22 +62,20 @@ story = title_block()
 for block in re.split(r"\n\s*\n", body.strip()):
     if block.startswith("## "):
         title = block[3:].strip()
-        if title in ("Conhecimento que não vem da foto", "Desempenho, limites e containerização"):
+        if title in ("Como planejei e montei o app", "O que a consulta ao SQLite faz", "Validação, limites e próximos passos"):
             story.append(PageBreak())
         story.append(mount(title, "h"))
     elif block.startswith("!["):
-        picture = Image("docs/evidencias/interface.png", width=450, height=450, kind="proportional")
-        story.extend([Spacer(1, 4), picture, Spacer(1, 4),
-                      mount("Figura 1. Interface real após revisão da tradução, síntese de áudio e consulta SQLite.", "small")])
+        figure = re.fullmatch(r"!\[([^\]]+)\]\(([^)]+)\)", block.strip())
+        if figure is None:
+            raise ValueError(f"Unsupported figure: {block}")
+        caption, src = figure.groups()
+        picture = Image(str(Path("docs") / src), width=500, height=390 if "sqlite" in src else 415, kind="proportional")
+        story.append(KeepTogether([Spacer(1, 4), picture, Spacer(1, 5), mount(caption, "small")]))
     else:
-        story.append(mount(block.strip()))
-story += [mount("Referências", "h"), mount(
-    "[Tutorial de imagens W3C WAI](https://www.w3.org/WAI/tutorials/images/) · "
-    "[Transformers.js](https://huggingface.co/docs/transformers.js/index) · "
-    "[ViT-GPT2](https://huggingface.co/Xenova/vit-gpt2-image-captioning) · "
-    "[Marian OPUS-MT](https://huggingface.co/Helsinki-NLP/opus-mt-en-ROMANCE) · "
-    "[Piper](https://github.com/OHF-Voice/piper1-gpl) · "
-    "[Docker Compose](https://docs.docker.com/compose/)", "small")]
+        key = "small" if body.index(block) > body.index("## Referências e documentação") else "p"
+        cleaned = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"\1", block.strip())
+        story.append(mount(cleaned, key))
 dest = Path(a.out)
 dest.parent.mkdir(parents=True, exist_ok=True)
 doc = SimpleDocTemplate(str(dest), pagesize=A4, leftMargin=44, rightMargin=44, topMargin=43, bottomMargin=55,

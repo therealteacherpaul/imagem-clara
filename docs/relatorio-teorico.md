@@ -1,32 +1,54 @@
-# Imagem Clara: descrição acessível de imagens didáticas
+# Imagem Clara: descrição de imagens didáticas
 
 **IA Generativa Avançada · Inteligência Artificial e Automação · UniFECAF**  
 **Paulo Ricardo Takara Stefens**
 
-## O problema
+## O problema que identifiquei
 
-Quando preparo uma atividade, nem toda imagem cumpre a mesma função. Uma foto pode ser o que o aluno precisa observar, pode complementar minha explicação ou pode só preencher um espaço no slide. Escolhi trabalhar com essa diferença porque uma legenda automática, por si só, não sabe qual é a intenção da aula. O Imagem Clara cria um primeiro rascunho e dá ao autor um critério para revisar o texto.
+Quando preparo uma aula de inglês e escolho uma foto para trabalhar vocabulário, ainda preciso transformar o que está na imagem numa frase curta que a turma consiga entender. Saber que é uma xícara não resolve tudo: às vezes basta dizer *a cup of coffee*; em outra atividade, a cor ou a posição do objeto é o que o aluno precisa observar. A dificuldade que identifiquei foi criar esse primeiro texto no idioma-alvo sem usar palavras mais difíceis do que o necessário, nem perder o detalhe que dá sentido à atividade.
 
-## Como montei a aplicação
+Meu objetivo com o Imagem Clara foi ajudar o professor a sair da página em branco: gerar uma descrição de partida em inglês, oferecer uma tradução em português para conferência e permitir que a descrição seja ouvida. A decisão sobre quais palavras usar e o que destacar continua com quem conhece a turma. O app não mede o nível do aluno nem garante que a legenda automática use o vocabulário adequado.
 
-Comecei pelo fluxo que precisava aparecer na avaliação: subir uma foto nova, gerar a descrição, traduzir e ouvir. O React mostra a imagem e envia os bytes para o Node.js. O servidor corrige a orientação, redimensiona o arquivo e executa dois modelos com Transformers.js. Depois que o usuário revisa o português, o Node repassa o texto ao Flask. O Piper cria um WAV, que volta ao player no navegador. Os serviços foram separados porque o fluxo de visão e tradução usa a biblioteca JavaScript, enquanto a síntese de fala foi implementada em Python.
+## O que a pesquisa mudou no projeto
 
-Usei a versão ONNX quantizada do **ViT-GPT2** para gerar a descrição em inglês e a do **Marian OPUS-MT** para a tradução EN→PT-BR. Para áudio, usei **Piper** com as vozes faber, em português brasileiro, e lessac, em inglês dos EUA. Mantive uma direção de tradução para isolar o problema técnico e evitar que o protótipo dependesse de uma API paga ou de uma GPU. Executei a visão no Node com CPU para reduzir a variação entre navegadores. Os [cards e versões dos modelos](modelos-e-fontes.md) estão separados da documentação de instalação.
+Consultei a documentação do [Seeing AI, da Microsoft](https://blogs.microsoft.com/accessibility/seeing-ai-app-launches-on-android-including-new-and-updated-features-and-new-languages/), que descreve imagens em voz, e do [Lookout, do Google](https://support.google.com/accessibility/android/answer/9031274?hl=en), que aceita imagens e devolve descrições. Usei os dois como referências de interação. Eles são voltados à acessibilidade; o meu recorte é outro: a preparação de material pelo professor, com o original e a tradução visíveis, a revisão da tradução antes do áudio e uma consulta separada sobre o uso da imagem na aula.
 
-## Conhecimento que não vem da foto
+Num estudo com crianças aprendendo inglês, [Emirmustafaoğlu e Gökmen (2015)](https://doi.org/10.1016/j.sbspro.2015.07.559) observaram que as imagens serviram como pistas para lembrar palavras. Isso sustenta usar a foto como ponto de partida, não afirmar que meu app melhora a aprendizagem. [Rohrbach e colegas (2018)](https://aclanthology.org/D18-1437/) documentaram que modelos de descrição podem mencionar objetos ausentes. Por isso, deixei a legenda como rascunho e não como resposta pronta. O [W3C WAI](https://www.w3.org/WAI/tutorials/images/) orienta a considerar a finalidade e o contexto da imagem; usei esse princípio para separar o que a IA vê do que o professor precisa destacar.
 
-A base SQLite guarda orientações escritas a partir do [tutorial de imagens do W3C](https://www.w3.org/WAI/tutorials/images/). O usuário informa o contexto da imagem e escolhe uma pergunta. O Node recupera a ficha correspondente e devolve a orientação, o identificador e a fonte. Na demonstração, mantive a foto e a pergunta e mudei apenas o uso da imagem de “parte da atividade” para “decorativa”; o resultado mudou de **ATV-01** para **DEC-01**. Quando a base não tem uma combinação, o sistema informa a ausência em vez de inventar uma resposta.
+## Como planejei e montei o app
 
-![Consulta e descrição na mesma tela](evidencias/interface.png)
+Organizei a experiência em dois blocos. No primeiro, escolho um dos seis exemplos ou envio uma foto JPEG/PNG. O app gera a descrição em inglês e a tradução em português. Posso corrigir a tradução e gerar o áudio em português a partir da versão revisada, ou ouvir a descrição original em inglês. As fotos enviadas ficam só na sessão e não são arquivadas. Um guia rápido, que pode ser pulado e reaberto, explica o fluxo e seus limites.
 
-## Desempenho, limites e containerização
+No React, mostro a prévia e os resultados. No Node.js, preparo a imagem com Sharp e uso Transformers.js com dois modelos ONNX quantizados: ViT-GPT2 para a descrição e Marian OPUS-MT para traduzir de inglês para português do Brasil. No Flask, o Piper gera o WAV com as vozes faber (PT-BR) e lessac (EN-US). Mantive uma só direção de tradução e execução local em CPU para não depender de GPU nem de uma API paga.
 
-Na execução em CPU, a primeira foto levou aproximadamente 3,7 segundos para passar por visão e tradução, usando modelos que já estavam no disco. A segunda execução da mesma foto caiu para aproximadamente 0,7 segundo. O Node registrou pico de cerca de 1,60 GiB de memória residente; o worker de áudio, cerca de 205 MiB. São medidas desta execução, não médias de várias máquinas. O [registro de validação](validacao.md) descreve o ambiente e inclui as saídas.
+![Figura 1. Tela real do Imagem Clara: biblioteca, descrição editável, áudio e consulta de orientação.](evidencias/interface-audio-bilingue.png)
 
-Na foto do café, o modelo de tradução produziu uma frase literal. Revisei para “Uma xícara de café sobre uma mesa” antes de gerar o áudio. Em outro teste, a legenda atribuiu à foto de uma gata uma faixa que não estava lá. Esses dois casos justificam a revisão humana; o app não certifica acessibilidade.
+## O que a consulta ao SQLite faz
 
-A configuração Docker Compose define o serviço de aplicação, o de voz e um preparador que baixa os arquivos fixados em um volume. O fluxo já foi exercitado em ambiente Linux nativo e a estrutura do Compose foi conferida. Também testei o fluxo com conexões não locais bloqueadas no ambiente de teste e confirmei que, se o serviço de áudio cair, a consulta à base continua disponível. No Mac Apple Silicon, fiz o build completo em ARM64 e testei duas fotos com a aplicação em Docker. A primeira descrição com tradução levou 13,6 segundos e a repetição, 1,16 segundo. Também conferi a geração do áudio e as respostas da base SQLite. Esses tempos são de uma execução, não uma garantia de desempenho.
+No segundo bloco, escolho como a imagem será usada e o que quero saber. O SQLite busca uma ficha pela combinação **contexto + pergunta**, e não pela foto ou pela legenda. As sete fichas foram escritas com base no tutorial de imagens do W3C. Há três contextos e três perguntas; **sete das nove combinações têm ficha e duas não têm**. Quando encontra uma, o app mostra a orientação, o código da ficha e a fonte. Quando não encontra, informa a ausência e oferece a referência geral; não chama a IA para inventar uma resposta.
 
-## Como pode evoluir
+**Com registro:** na pergunta “O que incluir na descrição?”, o contexto “A imagem é parte da atividade” retorna **ATV-01**: destacar o que o aluno precisa observar. Sem trocar a pergunta nem a foto, mudar para “A imagem só enfeita o material” retorna **DEC-01**: se a imagem não comunica conteúdo necessário, não precisa de descrição para a versão final do material.
 
-Se eu levar o projeto para um ambiente real de produção de materiais, começaria testando o fluxo com quem revisa as descrições e com quem usa tecnologias assistivas. Depois, ampliaria as fichas de orientação e a revisão entre professores. Acesso público, novos idiomas e áudio em mais vozes entrariam só depois de medir desempenho e confirmar licenças. A prioridade é que o autor consiga entender por que uma orientação foi mostrada e corrigir o que a IA errou, antes de publicar o material.
+**Sem registro:** “A imagem complementa uma explicação” + “Preciso mencionar posição ou cor?” não tem ficha. A mesma pergunta também não tem ficha no contexto decorativo. Isso não quer dizer que posição e cor nunca importem; quer dizer que a base não tem uma orientação cadastrada para essas combinações.
+
+![Figura 2. Consultas reais: à esquerda, orientação encontrada; à direita, combinação sem registro e referência geral.](evidencias/sqlite-comparacao.png)
+
+## Validação, limites e próximos passos
+
+Em um teste com duas fotos de xícaras, o modelo descreveu corretamente a preta como uma xícara de café sobre a mesa. Na cena mais ampla, errou o objeto principal e descreveu a foto da xícara branca e azul como um prato de comida. Conferi que o erro já aparecia no original em inglês. Nesse caso, eu corrigiria o português para “Uma xícara branca e azul com café, sobre um pires” antes de gerar o áudio. As duas fotos ajudam a explicar a revisão humana, não a medir a precisão geral do modelo.
+
+O Docker Compose empacota a aplicação e o serviço de voz. Um terceiro serviço baixa os pesos fixados em um volume que pode ser reaproveitado. Verifiquei a execução real em ARM64 no Mac: na rodada de referência, a primeira descrição mais tradução levou 13,6 s, e repetir a mesma foto levou 1,2 s. Em outra rodada, validei os dois áudios, os downloads e as consultas no navegador. São resultados de testes técnicos, não de um estudo em sala de aula.
+
+Antes de disponibilizar o app para outros professores, eu testaria o fluxo com turmas de níveis diferentes e mediria quanto texto os professores precisam corrigir. Depois, ampliaria as fichas do SQLite e avaliaria mais idiomas ou hospedagem online. O protótipo não certifica acessibilidade nem substitui a preparação da atividade.
+
+## Referências e documentação
+
+[Emirmustafaoğlu & Gökmen (2015). The Effects of Picture vs. Translation Mediated Instruction on L2 Vocabulary Learning.](https://doi.org/10.1016/j.sbspro.2015.07.559)
+
+[Rohrbach et al. (2018). Object Hallucination in Image Captioning. EMNLP.](https://aclanthology.org/D18-1437/)
+
+[W3C WAI. Images Tutorial.](https://www.w3.org/WAI/tutorials/images/) · [Microsoft. Seeing AI.](https://blogs.microsoft.com/accessibility/seeing-ai-app-launches-on-android-including-new-and-updated-features-and-new-languages/) · [Google. Lookout.](https://support.google.com/accessibility/android/answer/9031274?hl=en)
+
+[Transformers.js](https://huggingface.co/docs/transformers.js/index) · [ViT-GPT2](https://huggingface.co/Xenova/vit-gpt2-image-captioning) · [Marian OPUS-MT](https://huggingface.co/Helsinki-NLP/opus-mt-en-ROMANCE) · [Piper](https://github.com/OHF-Voice/piper1-gpl) · [Docker Compose](https://docs.docker.com/compose/)
+
+[README e código do projeto (GitHub, acesso restrito).](https://github.com/therealteacherpaul/imagem-clara/tree/feat/biblioteca-e-guia)
