@@ -12,4 +12,4 @@
 | 2:58–3:31 | Voltar ao README, evidências e limites | Usei modelos públicos quantizados e processei em CPU. A documentação separa a primeira execução da repetida e registra onde o modelo falhou. O projeto inclui os serviços em Docker, as instruções e os exemplos. Quero evoluir a base depois, sem deixar a revisão humana de lado. |
 | 3:31–3:40 | Fechamento | Obrigado. O código, o README e as evidências estão no repositório da entrega. |
 
-Quando o GitHub e o Docker estiverem confirmados, acrescente na tela o link final e, se couber, uma imagem breve do teste limpo. Até lá, esses são itens pendentes, não fatos pra narrar como concluídos.
+O Docker já foi validado em Apple Silicon. Se couber, mostre o teste limpo brevemente. Acrescente o link do GitHub só depois da publicação.

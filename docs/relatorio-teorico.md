@@ -25,7 +25,7 @@ Na execução em CPU, a primeira foto levou aproximadamente 3,7 segundos para pa
 
 Na foto do café, o modelo de tradução produziu uma frase literal. Revisei para “Uma xícara de café sobre uma mesa” antes de gerar o áudio. Em outro teste, a legenda atribuiu à foto de uma gata uma faixa que não estava lá. Esses dois casos justificam a revisão humana; o app não certifica acessibilidade.
 
-A configuração Docker Compose define o serviço de aplicação, o de voz e um preparador que baixa os arquivos fixados em um volume. O fluxo já foi exercitado em ambiente Linux nativo e a estrutura do Compose foi conferida. Também testei o fluxo com conexões não locais bloqueadas no ambiente de teste e confirmei que, se o serviço de áudio cair, a consulta à base continua disponível. Conferi que as dependências têm pacotes para Linux ARM64, mas não rodei essa arquitetura. Falta executar um build completo de containers em uma máquina com Docker para avaliar a instalação de ponta a ponta.
+A configuração Docker Compose define o serviço de aplicação, o de voz e um preparador que baixa os arquivos fixados em um volume. O fluxo já foi exercitado em ambiente Linux nativo e a estrutura do Compose foi conferida. Também testei o fluxo com conexões não locais bloqueadas no ambiente de teste e confirmei que, se o serviço de áudio cair, a consulta à base continua disponível. No Mac Apple Silicon, fiz o build completo em ARM64 e testei duas fotos com a aplicação em Docker. A primeira descrição com tradução levou 13,6 segundos e a repetição, 1,16 segundo. Também conferi a geração do áudio e as respostas da base SQLite. Esses tempos são de uma execução, não uma garantia de desempenho.
 
 ## Como pode evoluir
 

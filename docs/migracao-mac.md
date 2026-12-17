@@ -26,6 +26,21 @@ ficam os arquivos do projeto e o apontador `.git`. Para mover o projeto para
 outro computador, exporte um bundle atualizado em vez de copiar apenas a pasta.
 Os arquivos auxiliares `._*` do macOS ficam fora do contexto de construção.
 
-Um clone limpo de teste executou o pipeline real sem Docker. Veja o
-[resultado nativo no Mac](evidencias/mac-nativo.md). O resultado não substitui
-o teste do Docker Compose.
+O fluxo foi validado em modo [nativo](evidencias/mac-nativo.md) e [com Docker](evidencias/mac-docker-smoke.json).
+
+## Quando o repositório estiver em um disco exFAT
+
+O BuildKit pode rejeitar o caminho externo ou metadados AppleDouble. Mantenha
+o código e os commits no lugar e prepare a saída de build a partir do último
+commit, no disco interno. Rode na raiz do repositório, com Docker aberto:
+
+```bash
+stage="$(mktemp -d "$HOME/imagem-clara-build.XXXXXXXX")"
+git archive HEAD | tar -xf - -C "$stage"
+cd "$stage"
+docker compose up --build -d --wait
+python3 scripts/smoke.py --image examples/cafe.png --image2 examples/chelsea.png
+```
+
+A cópia contém apenas arquivos versionados. Mudanças não commitadas não
+entram no build. Abra http://127.0.0.1:3000 no próprio Mac.

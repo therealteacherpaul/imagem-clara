@@ -27,7 +27,7 @@ Os tempos vêm de uma execução, com duas imagens; use-os como linha de base, n
 
 - A foto da xícara resultou em *a cup of coffee sitting on a table* e a tradução literal foi “uma xícara de café sentado numa mesa”. O teste do navegador revisou para “Uma xícara de café sobre uma mesa.” antes de pedir áudio.
 - O modelo inventou uma faixa verde e branca na foto de Chelsea. O sistema não trata a legenda como fato verificado; o rascunho fica editável.
-- Docker Engine não estava disponível no ambiente de teste. **Build e execução completos em containers**, teste físico no Mac e teste com a rede integralmente desconectada permanecem pendentes. A inferência do Node foi configurada para usar apenas pesos locais; isso não equivale a certificar isolamento de rede.
+- O primeiro ambiente Linux não tinha Docker Engine. O build e a execução em contêiner foram verificados depois no Mac, conforme a seção abaixo. O teste em Docker com a rede do computador inteiramente desconectada não foi feito.
 - Não há hospedagem ou gravação de pitch final nesta validação.
 
 ### Evidências
@@ -52,3 +52,18 @@ A disponibilidade binária dos serviços em **ARM64** foi conferida à parte, se
 ## Gravação técnica
 
 [Captura real do navegador (34 s)](evidencias/demo-tecnica.mp4), sem narração. O áudio que se ouve é o WAV produzido pelo próprio serviço de voz. A sequência inclui upload novo, legenda, tradução, edição, áudio, troca de contexto e consulta sem ficha. [Marcações de tempo](evidencias/demo-timeline.json). A captura é evidência técnica, não substitui o pitch acadêmico.
+
+## Docker no Mac Apple Silicon
+
+Em 18/12/2026, Docker Desktop 4.103.0, Engine 29.10.2 e Compose 5.8.1.
+O build das três imagens foi executado no Mac e os serviços de aplicação
+e voz rodaram em Linux aarch64 dentro do Docker. O volume dos modelos
+foi populado na primeira execução; o preparador saiu com código 0.
+O comando `docker compose up --build -d --wait` foi verificado na cópia
+limpa do commit no disco interno, com o cache do primeiro build.
+
+O [registro da API](evidencias/mac-docker-smoke.json) mostra duas fotos
+distintas, tradução EN → PT-BR, síntese WAV em PT-BR, catálogo contextual
+com SQLite e os casos de erro esperados. A primeira descrição com tradução
+levou 13,62 s na API, a mesma foto levou 1,16 s na repetição e a segunda
+levou 0,98 s. O WAV foi retornado em 1,23 s. Não são metas de desempenho.
