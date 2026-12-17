@@ -18,6 +18,8 @@ p.add_argument("--fonts", type=Path, default=Path("/usr/share/fonts/truetype/lib
 p.add_argument("--font-names", nargs=2, default=["LiberationSans-Regular.ttf", "LiberationSans-Bold.ttf"])
 p.add_argument("--cup-photos", nargs=2, type=Path, metavar=("PRETA", "BRANCA"),
                help="Arquivos privados opcionais para a comparação das duas xícaras.")
+p.add_argument("--cup-screenshots", nargs=2, type=Path, metavar=("PRETA", "BRANCA"),
+               help="Prints privados opcionais da execução no navegador.")
 a = p.parse_args()
 for face, file in zip(("body", "strong"), a.font_names):
     pdfmetrics.registerFont(TTFont(face, str(a.fonts / file)))
@@ -71,7 +73,7 @@ def cup_comparison(photos):
             packed.seek(0)
             images.append(Image(packed, width=230, height=126, kind="proportional"))
     texts = [
-        mount("**Xícara preta · acerto** · “Uma xícara de café numa mesa”.", "small"),
+        mount("**Xícara preta · objeto certo** · “Uma xícara de café numa mesa com uma flor nela”.", "small"),
         mount("**Xícara branca e azul · erro** · “Um prato de alimentos numa mesa”.", "small"),
     ]
     # Each photo is reproduced intact. Box fit respects both original aspect ratios.
@@ -105,8 +107,16 @@ for block in re.split(r"\n\s*\n", body.strip()):
         key = "small" if body.index(block) > body.index("## Referências e documentação") else "p"
         cleaned = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"\1", block.strip())
         story.append(mount(cleaned, key))
-        if a.cup_photos and block.startswith("Em um teste com duas fotos de xícaras"):
+        if a.cup_photos and block.startswith("Repeti o teste no navegador com os dois arquivos originais."):
             story.append(cup_comparison(a.cup_photos))
+if a.cup_screenshots:
+    story.extend([PageBreak(), mount("Apêndice · Comprovação dos testes", "h"),
+                  mount("Telas do Imagem Clara após enviar os dois arquivos originais no navegador. A descrição em inglês e a tradução aparecem como o app devolveu, antes de qualquer edição.")])
+    imgs = [Image(str(path), width=240, height=550, kind="proportional") for path in a.cup_screenshots]
+    table = Table([imgs, [mount("Teste 1. Xícara preta: reconhecida, com descrição imprecisa da posição da flor.", "small"),
+                          mount("Teste 2. Xícara branca e azul: descrita como um prato de comida.", "small")]], colWidths=[251, 251])
+    table.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("ALIGN", (0, 0), (-1, 0), "CENTER")]))
+    story.append(table)
 dest = Path(a.out)
 dest.parent.mkdir(parents=True, exist_ok=True)
 doc = SimpleDocTemplate(str(dest), pagesize=A4, leftMargin=44, rightMargin=44, topMargin=43, bottomMargin=55,

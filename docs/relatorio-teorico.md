@@ -35,7 +35,7 @@ No segundo bloco, escolho como a imagem será usada e o que quero saber. O SQLit
 
 ## Validação, limites e próximos passos
 
-Em um teste com duas fotos de xícaras, o modelo descreveu corretamente a preta como uma xícara de café sobre a mesa. Na cena mais ampla, errou o objeto principal e descreveu a foto da xícara branca e azul como um prato de comida. Conferi que o erro já aparecia no original em inglês. Nesse caso, eu corrigiria o português para “Uma xícara branca e azul com café, sobre um pires” antes de gerar o áudio. As duas fotos ajudam a explicar a revisão humana, não a medir a precisão geral do modelo.
+Repeti o teste no navegador com os dois arquivos originais. Na primeira foto, o modelo reconheceu a xícara preta com café, mas a frase deixou a entender que a flor estava nela, quando aparece atrás da xícara. Na cena mais ampla, descreveu a foto da xícara branca e azul como um prato de comida. Nos dois casos, a imprecisão já vinha do inglês. Para a segunda foto, eu usaria “Uma xícara branca e azul com café, sobre um pires” antes de gerar o áudio. Esses casos mostram por que a revisão é necessária; não medem a precisão geral do modelo.
 
 O Docker Compose empacota a aplicação e o serviço de voz. Um terceiro serviço baixa os pesos fixados em um volume que pode ser reaproveitado. Verifiquei a execução real em ARM64 no Mac: na rodada de referência, a primeira descrição mais tradução levou 13,6 s, e repetir a mesma foto levou 1,2 s. Em outra rodada, validei os dois áudios, os downloads e as consultas no navegador. São resultados de testes técnicos, não de um estudo em sala de aula.
 
