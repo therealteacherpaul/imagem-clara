@@ -72,3 +72,6 @@ footer{font-size:.82rem;color:var(--muted);padding:20px 0 30px}
 .steps{padding-left:23px;margin:13px 0}
 .guide-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
 @media(max-width:500px){.about-columns{grid-template-columns:1fr}.mast-inner{padding-block:10px}.mast-links{gap:5px 10px}.example-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.voice-options{margin:10px 0 5px;padding:0;border:0;min-width:0}
+.voice-options .row{margin:0}
+.voice-options button span{margin-right:3px}

@@ -11,7 +11,7 @@ Quando preparo uma atividade, nem toda imagem cumpre a mesma função. Uma foto 
 
 Comecei pelo fluxo que precisava aparecer na avaliação: subir uma foto nova, gerar a descrição, traduzir e ouvir. O React mostra a imagem e envia os bytes para o Node.js. O servidor corrige a orientação, redimensiona o arquivo e executa dois modelos com Transformers.js. Depois que o usuário revisa o português, o Node repassa o texto ao Flask. O Piper cria um WAV, que volta ao player no navegador. Os serviços foram separados porque o fluxo de visão e tradução usa a biblioteca JavaScript, enquanto a síntese de fala foi implementada em Python.
 
-Usei a versão ONNX quantizada do **ViT-GPT2** para gerar a descrição em inglês e a do **Marian OPUS-MT** para a tradução EN→PT-BR. Para áudio, usei **Piper** com a voz faber, em português brasileiro. Escolhi uma direção e uma voz para isolar o problema técnico e evitar que o protótipo dependesse de uma API paga ou de uma GPU. Executei a visão no Node com CPU para reduzir a variação entre navegadores. Os [cards e versões dos modelos](modelos-e-fontes.md) estão separados da documentação de instalação.
+Usei a versão ONNX quantizada do **ViT-GPT2** para gerar a descrição em inglês e a do **Marian OPUS-MT** para a tradução EN→PT-BR. Para áudio, usei **Piper** com as vozes faber, em português brasileiro, e lessac, em inglês dos EUA. Mantive uma direção de tradução para isolar o problema técnico e evitar que o protótipo dependesse de uma API paga ou de uma GPU. Executei a visão no Node com CPU para reduzir a variação entre navegadores. Os [cards e versões dos modelos](modelos-e-fontes.md) estão separados da documentação de instalação.
 
 ## Conhecimento que não vem da foto
 

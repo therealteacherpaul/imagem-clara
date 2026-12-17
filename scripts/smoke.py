@@ -48,6 +48,7 @@ def main():
 
     status, headers, sound, elapsed = call("/api/speak", {"text": report["descriptions"][0]["translated"]})
     assert status == 200 and headers.get_content_type() == "audio/wav", (status, headers)
+    assert headers.get("X-Audio-Language") == "pt-BR"
     with wave.open(io.BytesIO(sound)) as wav:
         seconds = wav.getnframes() / wav.getframerate()
         assert seconds > .15 and wav.getframerate() >= 16000
@@ -55,6 +56,18 @@ def main():
                            "httpMs": elapsed, "synthesisMs": int(headers.get("X-TTS-MS", "0")),
                            "ttsPeakRssKiB": int(headers.get("X-TTS-RSS-KIB", "0"))}
     (a.out / "imagem-clara-exemplo-pt-br.wav").write_bytes(sound)
+
+    status, headers, english, elapsed = call("/api/speak", {
+        "text": report["descriptions"][0]["original"], "language": "en-US",
+    })
+    assert status == 200 and headers.get("X-Audio-Language") == "en-US", (status, headers)
+    assert headers.get_content_type() == "audio/wav" and sound != english
+    with wave.open(io.BytesIO(english)) as wav:
+        seconds = wav.getnframes() / wav.getframerate()
+        assert seconds > .15 and wav.getframerate() >= 16000
+        report["englishAudio"] = {"seconds": round(seconds, 2), "rateHz": wav.getframerate(),
+                                  "bytes": len(english), "httpMs": elapsed}
+    (a.out / "imagem-clara-exemplo-en-us.wav").write_bytes(english)
 
     for context, question, expected in [("atividade", "incluir", "ATV-01"), ("decorativa", "incluir", "DEC-01"),
                                           ("atividade", "posicao", "ATV-02"), ("decorativa", "posicao", None)]:
@@ -69,6 +82,8 @@ def main():
         ("invalid context", "/api/guidance", {"context": "xyz", "question": "incluir"}, None, 400),
         ("blank audio", "/api/speak", {"text": "  "}, None, 400),
         ("overlong audio", "/api/speak", {"text": "a" * 701}, None, 400),
+        ("unsupported audio language", "/api/speak", {"text": "Olá", "language": "fr-FR"}, None, 400),
+        ("invalid audio language type", "/api/speak", {"text": "Olá", "language": {}}, None, 400),
         ("oversized upload", "/api/describe", bytes(8 * 1024 * 1024 + 1), "image/png", 413)
     ]:
         status, _, _, _ = call(path, data, media)

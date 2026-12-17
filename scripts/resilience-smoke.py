@@ -105,7 +105,7 @@ with start("tts-unavailable", model_dir) as url:
             page.get_by_label("Arquivo da imagem").set_input_files("examples/cafe.png")
             page.get_by_role("button", name="Gerar descrição e tradução").click()
             page.get_by_label("Tradução editável").wait_for(timeout=120_000)
-            page.get_by_role("button", name="Gerar áudio em português").click()
+            page.get_by_role("button", name="Português", exact=True).click()
             page.get_by_role("alert").get_by_text("Não foi possível gerar o áudio", exact=False).wait_for(timeout=20_000)
             page.get_by_label("Como a imagem será usada?").select_option("atividade")
             page.get_by_label("O que tu queres saber?").select_option("incluir")

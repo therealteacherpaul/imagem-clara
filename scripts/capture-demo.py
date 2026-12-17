@@ -48,7 +48,7 @@ with sync_playwright() as pw:
     page.get_by_label("Tradução editável").fill("Uma xícara de café sobre uma mesa.")
     step("human_edit")
     page.wait_for_timeout(2400)
-    page.get_by_role("button", name="Gerar áudio em português").click()
+    page.get_by_role("button", name="Português", exact=True).click()
     page.locator("audio").wait_for(timeout=60_000)
     page.wait_for_function("document.querySelector('audio')?.readyState >= 2")
     with page.expect_download() as download:

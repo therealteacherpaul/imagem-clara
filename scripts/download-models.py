@@ -14,8 +14,10 @@ REVISIONS = {
 COMMON = ["config.json", "generation_config.json", "tokenizer.json", "tokenizer_config.json",
           "special_tokens_map.json", "onnx/encoder_model_quantized.onnx",
           "onnx/decoder_model_merged_quantized.onnx"]
-VOICE_DIR = "pt/pt_BR/faber/medium"
-VOICE = "pt_BR-faber-medium.onnx"
+VOICES = (
+    ("pt/pt_BR/faber/medium", "pt_BR-faber-medium.onnx", "MODEL_CARD"),
+    ("en/en_US/lessac/medium", "en_US-lessac-medium.onnx", "en_US-lessac-medium.MODEL_CARD"),
+)
 
 def fetch(job):
     repo, remote, local = job
@@ -45,8 +47,9 @@ def main():
                             (TRANSLATION, COMMON + ["source.spm", "target.spm", "vocab.json"])]:
             jobs.extend((repo, f, root / repo / f) for f in files)
     if args.group in ("all", "voice"):
-        jobs.extend(("rhasspy/piper-voices", f"{VOICE_DIR}/{f}", root / "voice" / f)
-                    for f in [VOICE, VOICE + ".json", "MODEL_CARD"])
+        for directory, model, card in VOICES:
+            for remote, local in ((model, model), (model + ".json", model + ".json"), ("MODEL_CARD", card)):
+                jobs.append(("rhasspy/piper-voices", f"{directory}/{remote}", root / "voice" / local))
     with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
         list(executor.map(fetch, jobs))
 

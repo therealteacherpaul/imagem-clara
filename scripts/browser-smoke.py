@@ -63,7 +63,11 @@ with sync_playwright() as playwright:
     assert original and raw and original.lower() != raw.lower()
     # Review is part of the product; keep the model's actual output in the report.
     draft.fill("Uma xícara de café sobre uma mesa.")
-    page.get_by_role("button", name="Gerar áudio em português").click()
+    with page.expect_response("**/api/speak") as pt_call:
+        page.get_by_role("button", name="Português", exact=True).click()
+    pt_response = pt_call.value
+    assert pt_response.headers.get("x-audio-language") == "pt-BR"
+    assert pt_response.request.post_data_json == {"text": "Uma xícara de café sobre uma mesa.", "language": "pt-BR"}
     page.locator("audio").wait_for(timeout=60_000)
     page.wait_for_function("document.querySelector('audio')?.readyState >= 2", timeout=20_000)
     with page.expect_download() as dl:
@@ -76,6 +80,20 @@ with sync_playwright() as playwright:
     page.get_by_role("button", name="Consultar base").click()
     page.get_by_text("ORIENTAÇÃO ATV-01", exact=True).wait_for()
     page.screenshot(path=a.out / "interface.png", full_page=True)
+    with page.expect_response("**/api/speak") as en_call:
+        page.get_by_role("button", name="Inglês", exact=True).click()
+    en_response = en_call.value
+    assert en_response.headers.get("x-audio-language") == "en-US"
+    assert en_response.request.post_data_json == {"text": original, "language": "en-US"}
+    page.get_by_label("Áudio da descrição em inglês").wait_for()
+    page.wait_for_function("document.querySelector('audio')?.readyState >= 2", timeout=20_000)
+    with page.expect_download() as dl:
+        page.get_by_role("link", name="Baixar WAV").click()
+    assert dl.value.suggested_filename.endswith("-en-us.wav")
+    dl.value.save_as(a.out / "english-caption.wav")
+    with wave.open(str(a.out / "english-caption.wav")) as wav:
+        assert wav.getnframes() / wav.getframerate() > 0.15
+    assert (a.out / "english-caption.wav").read_bytes() != (a.out / "descricao-revisada.wav").read_bytes()
     page.get_by_label("Como a imagem será usada?").select_option("decorativa")
     page.get_by_role("button", name="Consultar base").click()
     page.get_by_text("ORIENTAÇÃO DEC-01", exact=True).wait_for()
@@ -104,7 +122,7 @@ with sync_playwright() as playwright:
     assert not external, external
     (a.out / "browser-smoke.json").write_text(json.dumps({
         "image": "examples/cafe.png", "original": original, "automaticTranslation": raw,
-        "editedForAudio": "Uma xícara de café sobre uma mesa.", "wavDecoded": True,
+        "editedForAudio": "Uma xícara de café sobre uma mesa.", "wavDecoded": True, "audioLanguages": ["pt-BR", "en-US"],
         "contextChange": ["ATV-01", "DEC-01"], "noHit": True, "mobileNoHorizontalOverflow": True,
         "fixedExamples": 6, "firstRunGuideCanBeDismissedAndReopened": True,
         "uploadedPhotoNotRestoredAfterReload": True,

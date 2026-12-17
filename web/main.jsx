@@ -41,7 +41,7 @@ function QuickGuide({ dialog, onClose }) {
       <ol className="steps">
         <li><strong>Escolhe uma imagem.</strong> Usa um exemplo pronto ou envia uma foto JPEG/PNG de até 8 MB.</li>
         <li><strong>Gera e confere o texto.</strong> O app descreve a imagem em inglês e traduz o rascunho para português. Corrige o que não bate com a foto.</li>
-        <li><strong>Ouve ou baixa o áudio.</strong> A voz lê o texto em português depois da tua revisão.</li>
+        <li><strong>Ouve ou baixa o áudio.</strong> Ouve o português revisado ou a descrição original em inglês.</li>
       </ol>
       <p className="subtle">A IA pode inventar detalhes. A consulta de orientação é separada e depende do contexto que tu selecionares.</p>
       <form method="dialog" className="guide-actions">
@@ -61,7 +61,7 @@ function About() {
         <h3>O que faz</h3>
         <ul>
           <li>Traz seis imagens prontas na biblioteca. Também podes usar uma foto tua na sessão, sem adicioná-la à biblioteca.</li>
-          <li>Descreve em inglês, traduz para português e gera um áudio do texto que tu revisares.</li>
+          <li>Descreve em inglês, traduz para português e gera áudio em português a partir do texto revisado ou em inglês a partir da descrição original.</li>
           <li>Consulta orientações e fontes de acordo com o contexto da aula e a pergunta que tu escolheres.</li>
         </ul>
       </div>
@@ -87,7 +87,7 @@ function App() {
   const [result, setResult] = useState(null);
   const [draft, setDraft] = useState('');
   const [audio, setAudio] = useState(null);
-  const audioUrl = useObjectUrl(audio);
+  const audioUrl = useObjectUrl(audio?.blob);
   const [stage, setStage] = useState('');
   const [photoError, setPhotoError] = useState('');
   const [options, setOptions] = useState(null);
@@ -159,10 +159,11 @@ function App() {
     finally { setStage(''); }
   }
 
-  async function speak() {
-    if (!draft.trim() || stage) return;
+  async function speak(language) {
+    const speechText = language === 'en-US' ? result?.original : draft;
+    if (!speechText?.trim() || stage) return;
     setPhotoError(''); setAudio(null); setStage('áudio');
-    try { setAudio(await (await request('/api/speak', jsonPost({ text: draft }))).blob()); }
+    try { setAudio({ language, blob: await (await request('/api/speak', jsonPost({ text: speechText, language }))).blob() }); }
     catch (err) { setPhotoError(err.message); }
     finally { setStage(''); }
   }
@@ -217,12 +218,22 @@ function App() {
           {result && <div className="outputs">
             <p className="field-title">Descrição original · inglês</p><p className="English" lang="en">{result.original}</p>
             <label htmlFor="draft" className="inputlabel">Tradução editável · português</label>
-            <textarea id="draft" value={draft} disabled={!!stage} onChange={e => { setDraft(e.target.value); setAudio(null); }}
+            <textarea id="draft" value={draft} disabled={!!stage} onChange={e => { setDraft(e.target.value); if (audio?.language === 'pt-BR') setAudio(null); }}
               rows="3" maxLength="700" />
-            <div className="row"><button type="button" className="secondary" disabled={!draft.trim() || !!stage} onClick={speak}>Gerar áudio em português</button>
-              <span className="timing" aria-label="Tempo de processamento">{(result.times.totalMs / 1000).toFixed(1).replace('.', ',')} s</span></div>
+            <fieldset className="voice-options">
+              <legend className="field-title">Gerar áudio em:</legend>
+              <div className="row">
+                <button type="button" className="secondary" disabled={!draft.trim() || !!stage} onClick={() => speak('pt-BR')}><span aria-hidden="true">🇧🇷</span> Português</button>
+                <button type="button" className="secondary" disabled={!result.original || !!stage} onClick={() => speak('en-US')}><span aria-hidden="true">🇺🇸</span> Inglês</button>
+              </div>
+            </fieldset>
+            <span className="timing" aria-label="Tempo de processamento">Descrição: {(result.times.totalMs / 1000).toFixed(1).replace('.', ',')} s</span>
             {stage === 'áudio' && <p className="state" role="status">Gerando áudio no serviço local.</p>}
-            {audioUrl && <div className="listen"><audio aria-label="Áudio da descrição em português" controls src={audioUrl} /><a href={audioUrl} download="imagem-clara-descricao.wav">Baixar WAV</a></div>}
+            {audio && audioUrl && <div className="listen">
+              <p className="field-title">Áudio em {audio.language === 'en-US' ? 'inglês' : 'português'}</p>
+              <audio aria-label={audio.language === 'en-US' ? 'Áudio da descrição em inglês' : 'Áudio da descrição em português'} controls src={audioUrl} />
+              <a href={audioUrl} download={`imagem-clara-descricao-${audio.language.toLowerCase()}.wav`}>Baixar WAV</a>
+            </div>}
           </div>}
           {photoError && <p className="error" role="alert">{photoError}</p>}
         </section>

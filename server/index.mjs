@@ -57,17 +57,19 @@ app.post('/api/describe', (req, res, next) => {
 app.post('/api/speak', async (req, res) => {
   const value = inputText(req.body?.text, 700);
   if (!value) return res.status(400).json({ error: 'Digite um texto de até 700 caracteres para ouvir.' });
+  const language = req.body?.language === undefined ? 'pt-BR' : req.body.language;
+  if (!['pt-BR', 'en-US'].includes(language)) return res.status(400).json({ error: 'Escolha português (Brasil) ou inglês (EUA).' });
   try {
     const response = await fetch(tts + '/speak', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text: value }), signal: AbortSignal.timeout(60_000),
+      body: JSON.stringify({ text: value, language }), signal: AbortSignal.timeout(60_000),
     });
     if (!response.ok) {
       return res.status(response.status === 429 ? 429 : 502).json({ error: 'O serviço de voz está ocupado ou indisponível. Tente novamente.' });
     }
     const audio = Buffer.from(await response.arrayBuffer());
-    if (audio.toString('ascii', 0, 4) !== 'RIFF' || audio.length > 10_000_000) throw new Error('invalid WAV');
-    res.set('Content-Type', 'audio/wav').set('X-TTS-MS', response.headers.get('X-TTS-MS') || '0')
+    if (audio.toString('ascii', 0, 4) !== 'RIFF' || audio.length > 10_000_000 || response.headers.get('X-Audio-Language') !== language) throw new Error('invalid WAV');
+    res.set('Content-Type', 'audio/wav').set('X-Audio-Language', language).set('X-TTS-MS', response.headers.get('X-TTS-MS') || '0')
       .set('X-TTS-RSS-KIB', response.headers.get('X-TTS-RSS-KIB') || '0').send(audio);
   } catch (err) {
     console.error('Speech:', err.message);
