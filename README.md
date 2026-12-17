@@ -4,7 +4,7 @@ Webapp local que transforma uma imagem didática em **descrição em inglês, tr
 
 [Como testar](#como-testar) · [Arquitetura](#arquitetura) · [Modelos e fontes](docs/modelos-e-fontes.md) · [Evidências e limites](docs/validacao.md) · [Demo técnica (34 s)](docs/evidencias/demo-tecnica.mp4) · [Levar pro Mac](docs/migracao-mac.md)
 
-![Imagem Clara em execução: foto do café, descrição em inglês, revisão em português, player de áudio e consulta de orientação com fonte](docs/evidencias/interface.png)
+![Imagem Clara em execução: foto do café, descrição em inglês, revisão em português, player de áudio e consulta de orientação com fonte](docs/evidencias/interface-biblioteca.png)
 
 ## Por que fiz este projeto
 
@@ -15,6 +15,8 @@ Uma imagem pode servir pra ensinar algo, complementar uma explicação ou só de
 ### Primeiro acesso
 
 O guia rápido explica como escolher uma imagem, revisar o rascunho e ouvir o áudio. Ele pode ser pulado e reaberto. A [biblioteca inclui seis exemplos](examples/README.md): duas fotos e quatro ilustrações. Também podes usar uma foto tua sem guardá-la na biblioteca; a foto desaparece ao recarregar. O navegador guarda apenas a indicação de que o guia foi visto.
+
+[Ver o guia de primeiro acesso](docs/evidencias/guia-primeiro-acesso.png) · [Ver a tela no celular](docs/evidencias/mobile-biblioteca.png)
 
 Em **Sobre e como usar**, explico os limites: o modelo pode errar ou inventar detalhes. A consulta ao catálogo depende do contexto e da pergunta, não de um objeto identificado na imagem.
 
@@ -47,7 +49,7 @@ Abra **http://127.0.0.1:3000**. A interface e a API ficam no Node (3000); o Guni
 
 ### Experiência de avaliação
 
-1. Selecione uma foto JPEG ou PNG de até 8 MB, como [café](examples/cafe.png). Clique em **Gerar descrição e tradução**.
+1. Escolha **Xícara de café** na biblioteca ou envie uma foto JPEG ou PNG de até 8 MB. Clique em **Gerar descrição e tradução**.
 2. Compare inglês e português. Na amostra, a tradução automática ficou literal; revise para **“Uma xícara de café sobre uma mesa.”** e clique em **Gerar áudio em português**. [Escutar ou baixar a amostra WAV](docs/evidencias/descricao-revisada.wav).
 3. Sem trocar a foto, escolha **A imagem é parte da atividade → O que incluir na descrição?**. A consulta apresenta a orientação `ATV-01`.
 4. Troque só o contexto para **A imagem só enfeita o material**. A mesma pergunta retorna `DEC-01`, com outra resposta e fonte. Nesse contexto, **Preciso mencionar posição ou cor?** demonstra a mensagem de ausência de registro.

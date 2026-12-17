@@ -21,6 +21,9 @@ with sync_playwright() as pw:
                                 args=["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"])
     page = browser.new_page(viewport={"width": 1280, "height": 1040}, accept_downloads=True)
     page.goto(a.base, wait_until="networkidle")
+    skip_guide = page.get_by_role("button", name="Pular guia")
+    if skip_guide.is_visible():
+        skip_guide.click()
     session = page.context.new_cdp_session(page)
     started = time.monotonic()
 

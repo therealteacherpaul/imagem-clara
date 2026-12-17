@@ -5,7 +5,7 @@ import json
 import wave
 from urllib.parse import urlparse
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 p = argparse.ArgumentParser()
 p.add_argument("--base", default="http://127.0.0.1:3000")
@@ -50,11 +50,11 @@ with sync_playwright() as playwright:
     assert cards.count() == 6
     for card in cards.all():
         card.click()
+        expect(card).to_have_attribute("aria-pressed", "true")
         page.get_by_alt_text("Prévia do arquivo escolhido").wait_for()
-        assert card.get_attribute("aria-pressed") == "true"
     page.get_by_role("button", name="Xícara de café").click()
     page.get_by_alt_text("Prévia do arquivo escolhido").wait_for()
-    assert page.get_by_text("Imagem selecionada: Xícara de café", exact=True).is_visible()
+    page.get_by_text("Imagem selecionada: Xícara de café", exact=True).wait_for()
     page.get_by_role("button", name="Gerar descrição e tradução").click()
     page.get_by_label("Tradução editável").wait_for(timeout=120_000)
     original = page.locator("[lang=en]").inner_text()

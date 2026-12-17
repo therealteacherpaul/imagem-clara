@@ -67,3 +67,19 @@ distintas, tradução EN → PT-BR, síntese WAV em PT-BR, catálogo contextual
 com SQLite e os casos de erro esperados. A primeira descrição com tradução
 levou 13,62 s na API, a mesma foto levou 1,16 s na repetição e a segunda
 levou 0,98 s. O WAV foi retornado em 1,23 s. Não são metas de desempenho.
+
+## Biblioteca, guia e upload temporário
+
+A interface atualizada foi testada em Chromium no Mac, com o app rodando
+em Docker e os modelos reais. Exercitei os seis exemplos, o botão para
+pular o guia no primeiro acesso, a reabertura manual, o fechamento por
+Escape e o retorno do foco ao botão do guia. A foto enviada substituiu
+o exemplo, gerou outra descrição e não apareceu após recarregar. Só o
+marcador do guia foi gravado no armazenamento do navegador. O teste
+passou também em largura de 390 px, sem rolagem horizontal, e não
+registrou chamadas externas feitas pela página.
+
+[Resultado do teste](evidencias/browser-biblioteca.json) ·
+[Guia](evidencias/guia-primeiro-acesso.png) ·
+[Desktop](evidencias/interface-biblioteca.png) ·
+[Celular](evidencias/mobile-biblioteca.png)
