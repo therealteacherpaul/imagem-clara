@@ -1,19 +1,23 @@
 """Export the academic delivery PDF from its versioned source (reportlab required)."""
 import argparse
+from io import BytesIO
 from pathlib import Path
 import re
 from xml.sax.saxutils import escape
+from PIL import Image as Raster
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import SimpleDocTemplate, Paragraph, PageBreak, Spacer, Image, KeepTogether
+from reportlab.platypus import SimpleDocTemplate, Paragraph, PageBreak, Spacer, Image, KeepTogether, Table, TableStyle
 
 p = argparse.ArgumentParser()
 p.add_argument("--out", default="deliverables/Imagem Clara - Relatório de entrega.pdf")
 p.add_argument("--fonts", type=Path, default=Path("/usr/share/fonts/truetype/liberation"))
 p.add_argument("--font-names", nargs=2, default=["LiberationSans-Regular.ttf", "LiberationSans-Bold.ttf"])
+p.add_argument("--cup-photos", nargs=2, type=Path, metavar=("PRETA", "BRANCA"),
+               help="Arquivos privados opcionais para a comparação das duas xícaras.")
 a = p.parse_args()
 for face, file in zip(("body", "strong"), a.font_names):
     pdfmetrics.registerFont(TTFont(face, str(a.fonts / file)))
@@ -56,6 +60,31 @@ def footer(canvas, doc):
     canvas.drawString(44, 28, "Imagem Clara   ·   Relatório de entrega")
     canvas.drawRightString(w-44, 28, str(doc.page))
 
+def cup_comparison(photos):
+    images = []
+    for path in photos:
+        with Raster.open(path) as source:
+            photo = source.convert("RGB")
+            photo.thumbnail((1100, 1100), Raster.Resampling.LANCZOS)
+            packed = BytesIO()
+            photo.save(packed, format="JPEG", quality=93, optimize=True)
+            packed.seek(0)
+            images.append(Image(packed, width=230, height=126, kind="proportional"))
+    texts = [
+        mount("**Xícara preta · acerto** · “Uma xícara de café numa mesa”.", "small"),
+        mount("**Xícara branca e azul · erro** · “Um prato de alimentos numa mesa”.", "small"),
+    ]
+    # Each photo is reproduced intact. Box fit respects both original aspect ratios.
+    grid = Table([images, texts], colWidths=[246, 246])
+    grid.setStyle(TableStyle([
+        ("ALIGN", (0, 0), (-1, 0), "CENTER"), ("VALIGN", (0, 0), (-1, -1), "TOP"),
+        ("BACKGROUND", (0, 0), (-1, -1), light), ("BOX", (0, 0), (-1, -1), .5, light),
+        ("LEFTPADDING", (0, 0), (-1, -1), 10), ("RIGHTPADDING", (0, 0), (-1, -1), 10),
+        ("TOPPADDING", (0, 0), (-1, -1), 5), ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
+    ]))
+    return KeepTogether([Spacer(1, 3), grid, Spacer(1, 5),
+                         mount("Figura 3. Imagens usadas no teste e traduções automáticas exibidas pelo app.", "small")])
+
 body = Path("docs/relatorio-teorico.md").read_text(encoding="utf-8")
 body = body[body.index("## O problema"):]
 story = title_block()
@@ -76,6 +105,8 @@ for block in re.split(r"\n\s*\n", body.strip()):
         key = "small" if body.index(block) > body.index("## Referências e documentação") else "p"
         cleaned = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"\1", block.strip())
         story.append(mount(cleaned, key))
+        if a.cup_photos and block.startswith("Em um teste com duas fotos de xícaras"):
+            story.append(cup_comparison(a.cup_photos))
 dest = Path(a.out)
 dest.parent.mkdir(parents=True, exist_ok=True)
 doc = SimpleDocTemplate(str(dest), pagesize=A4, leftMargin=44, rightMargin=44, topMargin=43, bottomMargin=55,

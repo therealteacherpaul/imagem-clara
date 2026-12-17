@@ -39,7 +39,7 @@ Em um teste com duas fotos de xícaras, o modelo descreveu corretamente a preta 
 
 O Docker Compose empacota a aplicação e o serviço de voz. Um terceiro serviço baixa os pesos fixados em um volume que pode ser reaproveitado. Verifiquei a execução real em ARM64 no Mac: na rodada de referência, a primeira descrição mais tradução levou 13,6 s, e repetir a mesma foto levou 1,2 s. Em outra rodada, validei os dois áudios, os downloads e as consultas no navegador. São resultados de testes técnicos, não de um estudo em sala de aula.
 
-Antes de disponibilizar o app para outros professores, eu testaria o fluxo com turmas de níveis diferentes e mediria quanto texto os professores precisam corrigir. Depois, ampliaria as fichas do SQLite e avaliaria mais idiomas ou hospedagem online. O protótipo não certifica acessibilidade nem substitui a preparação da atividade.
+Antes de disponibilizar o app para outros professores, eu testaria o fluxo com turmas de níveis diferentes e mediria quanto texto os professores precisam corrigir. Depois, ampliaria as fichas do SQLite. Em uma versão futura, o professor também poderia escolher salvar algumas das próprias fotos e montar uma biblioteca reutilizável para as próximas aulas. Esse salvamento seria opcional; na versão atual, a biblioteca contém só os seis exemplos fixos e as fotos enviadas não são guardadas. O protótipo não certifica acessibilidade nem substitui a preparação da atividade.
 
 ## Referências e documentação
 
