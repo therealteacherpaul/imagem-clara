@@ -69,7 +69,7 @@ with sync_playwright() as playwright:
     assert pt_response.headers.get("x-audio-language") == "pt-BR"
     assert pt_response.request.post_data_json == {"text": "Uma xícara de café sobre uma mesa.", "language": "pt-BR"}
     page.locator("audio").wait_for(timeout=60_000)
-    page.wait_for_function("document.querySelector('audio')?.readyState >= 2", timeout=20_000)
+    expect(page.locator("audio")).to_have_js_property("readyState", 4, timeout=20_000)
     with page.expect_download() as dl:
         page.get_by_role("link", name="Baixar WAV").click()
     dl.value.save_as(a.out / "descricao-revisada.wav")
@@ -86,7 +86,7 @@ with sync_playwright() as playwright:
     assert en_response.headers.get("x-audio-language") == "en-US"
     assert en_response.request.post_data_json == {"text": original, "language": "en-US"}
     page.get_by_label("Áudio da descrição em inglês").wait_for()
-    page.wait_for_function("document.querySelector('audio')?.readyState >= 2", timeout=20_000)
+    expect(page.locator("audio")).to_have_js_property("readyState", 4, timeout=20_000)
     with page.expect_download() as dl:
         page.get_by_role("link", name="Baixar WAV").click()
     assert dl.value.suggested_filename.endswith("-en-us.wav")

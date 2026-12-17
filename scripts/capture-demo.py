@@ -5,7 +5,7 @@ import json
 import subprocess
 import time
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 p = argparse.ArgumentParser()
 p.add_argument("--chromium", required=True)
@@ -50,7 +50,7 @@ with sync_playwright() as pw:
     page.wait_for_timeout(2400)
     page.get_by_role("button", name="Português", exact=True).click()
     page.locator("audio").wait_for(timeout=60_000)
-    page.wait_for_function("document.querySelector('audio')?.readyState >= 2")
+    expect(page.locator("audio")).to_have_js_property("readyState", 4, timeout=20_000)
     with page.expect_download() as download:
         page.get_by_role("link", name="Baixar WAV").click()
     wave_path = a.out / "audio-real.wav"

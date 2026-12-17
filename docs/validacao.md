@@ -83,3 +83,13 @@ registrou chamadas externas feitas pela página.
 [Guia](evidencias/guia-primeiro-acesso.png) ·
 [Desktop](evidencias/interface-biblioteca.png) ·
 [Celular](evidencias/mobile-biblioteca.png)
+
+## Áudio em português e inglês
+
+Em Docker no Mac, o teste HTTP gerou dois arquivos WAV distintos, mono a
+22.050 Hz, via Piper. A API mantém português como padrão e recusa idiomas
+fora da lista. No navegador, conferi que o botão **Português** envia o
+texto revisado e que **Inglês** envia a descrição original. Os dois áudios
+carregaram e os downloads foram decodificados; não houve chamada externa
+da página. [Registro do teste](evidencias/browser-audio-bilingue.json) ·
+[Captura dos dois botões](evidencias/interface-audio-bilingue.png).
