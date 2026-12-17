@@ -19,6 +19,7 @@ Os tempos vêm de uma execução, com duas imagens; use-os como linha de base, n
 - React compilado e aberto em Chromium headless. Upload, legenda real, tradução real, correção do texto, WAV reproduzível e download exercitados pela interface.
 - O caminho HTTP real gerou descrições diferentes para fotos diferentes e áudio WAV de 22.050 Hz. Entrada corrompida, formato não permitido, imagem acima de 8 MB, pergunta inválida e texto de áudio inválido foram recusados.
 - Mesma foto e mesma pergunta, dois contextos selecionados: a consulta SQLite retornou **ATV-01** e **DEC-01**, com fontes. Uma combinação sem ficha apresentou a mensagem correspondente.
+- Uma cópia limpa do commit de validação foi clonada em nova pasta, com `npm ci`, novo ambiente Python, build e smoke reais. Reaproveitamos só caches de pacotes e os pesos já baixados. A primeira foto levou 3,93 s; a repetição, 0,78 s. O [registro do clone](evidencias/clone-smoke.json) guarda a segunda bateria.
 - Quatro testes de regras e normalização executados com `npm test`. A viewport de 390 px não apresentou rolagem horizontal na abertura.
 - `compose.yaml` passou pela validação de estrutura com o schema da [Compose Specification](https://github.com/compose-spec/compose-spec/blob/main/schema/compose-spec.json).
 

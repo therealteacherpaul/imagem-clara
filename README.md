@@ -22,7 +22,7 @@ docker compose up --build
 
 Abra **http://localhost:3000**. O primeiro serviço, `models`, baixa os pesos no volume `models` e termina. Depois sobem `tts` e `app`. Em outra execução, os pesos já presentes são reaproveitados. Se a porta 3000 estiver ocupada, use `IMAGEM_PORT=3001 docker compose up --build` e abra `http://localhost:3001`. Para parar, use `docker compose down`; não use `-v` se quiser manter o volume de modelos.
 
-> O fluxo funcional foi validado em modo nativo Linux. O arquivo Compose passou pela validação do schema, mas ainda falta executar o build completo em um host com Docker. A seção abaixo reproduz o caminho que foi executado e testado.
+> O fluxo funcional foi validado em modo nativo Linux, inclusive a partir de um clone limpo. O arquivo Compose passou pela validação do schema, mas ainda falta executar o build completo em um host com Docker. A seção abaixo reproduz o caminho que foi executado e testado.
 
 ### Modo nativo
 
