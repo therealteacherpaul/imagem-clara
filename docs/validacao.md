@@ -35,3 +35,16 @@ Os tempos vêm de uma execução, com duas imagens; use-os como linha de base, n
 - [Captura do desktop](evidencias/interface.png) · [captura de viewport mobile](evidencias/mobile.png)
 - [WAV em português, com texto revisado](evidencias/descricao-revisada.wav)
 - [Registro do teste real da API](evidencias/api-smoke.json) · [registro do teste no navegador](evidencias/browser-smoke.json)
+
+## Bateria complementar antes de levar ao Mac
+
+| Cenário | Resultado |
+| --- | --- |
+| Serviço Flask indisponível | Health em 503 e síntese em 502; a interface mostrou erro com recuperação e a consulta SQLite continuou em 200. |
+| Pesos ausentes | A descrição respondeu em 503 e a orientação continuou funcionando. |
+| Duas solicitações de foto ao mesmo tempo | Uma processou normalmente (200); a outra recebeu 429 e instrução para tentar novamente. |
+| Rede externa interceptada no Linux | Controle externo bloqueado. O smoke pela API e o fluxo visual real passaram com a proteção ativa. Nenhuma tentativa não local foi registrada no smoke da API. O Chromium registrou duas tentativas de processo bloqueadas, mas nenhuma requisição externa da página. |
+
+O teste de bloqueio usa um interceptador de sockets em espaço de usuário e roteamento do Playwright. Confirma que a primeira preparação é suficiente para esse fluxo sem endpoints de inferência, mas **não substitui** o teste físico com a rede desligada em Docker no Mac. Registros: [falhas](evidencias/resilience.json), [rede](evidencias/loopback-guard.json), [navegador](evidencias/browser-loopback.json).
+
+A disponibilidade binária dos serviços em **ARM64** foi conferida à parte, sem executar containers: [migração](migracao-mac.md) e [manifests e wheels](evidencias/arm64-preflight.json).

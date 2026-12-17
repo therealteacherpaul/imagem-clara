@@ -1,0 +1,12 @@
+{
+  "ttsUnavailableHealth": 503,
+  "simultaneousPhotoRequests": [
+    200,
+    429
+  ],
+  "speechWithAudioServiceStopped": 502,
+  "guidanceWithAudioServiceStopped": 200,
+  "uiShowsRecoverableSpeechError": true,
+  "photoWithModelFilesMissing": 503,
+  "guidanceWithModelFilesMissing": 200
+}

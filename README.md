@@ -2,7 +2,7 @@
 
 Webapp local que transforma uma imagem didática em **descrição em inglês, tradução editável em português e áudio em PT-BR**. Uma segunda área consulta orientações de acessibilidade de acordo com a função da imagem no material.
 
-[Como testar](#como-testar) · [Arquitetura](#arquitetura) · [Modelos e fontes](docs/modelos-e-fontes.md) · [Evidências e limites](docs/validacao.md)
+[Como testar](#como-testar) · [Arquitetura](#arquitetura) · [Modelos e fontes](docs/modelos-e-fontes.md) · [Evidências e limites](docs/validacao.md) · [Levar pro Mac](docs/migracao-mac.md)
 
 ![Imagem Clara em execução: foto do café, descrição em inglês, revisão em português, player de áudio e consulta de orientação com fonte](docs/evidencias/interface.png)
 
@@ -52,7 +52,7 @@ npm test
 scripts/native-smoke.sh --image examples/cafe.png --image2 examples/chelsea.png
 ```
 
-O smoke usa os serviços e os modelos reais. Gera JSON e WAV em `.runtime/smoke/`. Há também [um teste de interface](scripts/browser-smoke.py) para Chromium com Playwright disponível no ambiente de teste.
+O smoke usa os serviços e os modelos reais. Gera JSON e WAV em `.runtime/smoke/`. Há também [um teste de interface](scripts/browser-smoke.py) para Chromium com Playwright, [um teste de falhas](scripts/resilience-smoke.py) e [um teste com saídas de rede bloqueadas](scripts/loopback-smoke.sh) no Linux. Os resultados ficam em `docs/evidencias/`.
 
 ## Arquitetura
 

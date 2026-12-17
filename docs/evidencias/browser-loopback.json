@@ -1,0 +1,17 @@
+{
+  "image": "examples/cafe.png",
+  "original": "a cup of coffee sitting on a table",
+  "automaticTranslation": "uma xícara de café sentado numa mesa",
+  "editedForAudio": "Uma xícara de café sobre uma mesa.",
+  "wavDecoded": true,
+  "contextChange": [
+    "ATV-01",
+    "DEC-01"
+  ],
+  "noHit": true,
+  "mobileNoHorizontalOverflow": true,
+  "browserVersion": "158.0.8127.0",
+  "browserErrors": [],
+  "browserLoopbackOnly": true,
+  "externalPageRequests": []
+}

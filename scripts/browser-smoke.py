@@ -3,20 +3,32 @@ from pathlib import Path
 import argparse
 import json
 import wave
+from urllib.parse import urlparse
 
 from playwright.sync_api import sync_playwright
 
 p = argparse.ArgumentParser()
 p.add_argument("--base", default="http://127.0.0.1:3000")
 p.add_argument("--chromium")
+p.add_argument("--loopback-only", action="store_true")
 p.add_argument("--out", type=Path, default=Path(".runtime/browser-smoke"))
 a = p.parse_args()
 a.out.mkdir(parents=True, exist_ok=True)
 errors = []
+external = []
+def guard(route):
+    parsed = urlparse(route.request.url)
+    if parsed.scheme in ("http", "https") and parsed.hostname not in ("127.0.0.1", "localhost", "::1"):
+        external.append(parsed.hostname)
+        route.abort()
+    else:
+        route.continue_()
+
 with sync_playwright() as playwright:
     browser = playwright.chromium.launch(executable_path=a.chromium, headless=True,
-        args=["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"])
+        args=["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu", "--disable-background-networking"])
     context = browser.new_context(viewport={"width": 1440, "height": 1120}, accept_downloads=True)
+    if a.loopback_only: context.route("**/*", guard)
     page = context.new_page()
     page.on("pageerror", lambda err: errors.append(str(err)))
     page.goto(a.base, wait_until="networkidle")
@@ -50,13 +62,16 @@ with sync_playwright() as playwright:
     page.get_by_text("SEM REGISTRO PARA ESTA CONSULTA", exact=True).wait_for()
     assert not errors, errors
     small = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+    if a.loopback_only: small.route("**/*", guard)
     small.goto(a.base)
     assert small.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
     small.screenshot(path=a.out / "mobile.png", full_page=True)
+    assert not external, external
     (a.out / "browser-smoke.json").write_text(json.dumps({
         "image": "examples/cafe.png", "original": original, "automaticTranslation": raw,
         "editedForAudio": "Uma xícara de café sobre uma mesa.", "wavDecoded": True,
         "contextChange": ["ATV-01", "DEC-01"], "noHit": True, "mobileNoHorizontalOverflow": True,
         "browserVersion": browser.version, "browserErrors": errors,
+        "browserLoopbackOnly": a.loopback_only, "externalPageRequests": external,
     }, ensure_ascii=False, indent=2) + "\n")
     browser.close()

@@ -1,0 +1,12 @@
+{
+  "positiveControl": [
+    "python3: non-loopback attempt blocked"
+  ],
+  "apiExternalAttempts": [],
+  "browserProcessAttemptsBlocked": [
+    "chromium: non-loopback attempt blocked",
+    "chromium: non-loopback attempt blocked"
+  ],
+  "externalPageRequests": [],
+  "limits": "Intercepts libc connect/sendto/sendmsg/sendmmsg; Chromium also blocks external page requests. Not a kernel air-gap test."
+}
