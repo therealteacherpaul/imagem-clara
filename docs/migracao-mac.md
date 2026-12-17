@@ -17,3 +17,15 @@ Isso reduz o risco de descobrir uma dependência sem pacote ARM no primeiro buil
 7. Se o teste passar, faça um novo commit com resultado e correções. O relatório e o pitch só podem tratar o Docker no Mac como validado depois disso.
 
 Nenhuma publicação, instalação no computador do usuário ou liberação de acesso pela internet faz parte deste pré-teste.
+
+## Validação nativa em Apple Silicon
+
+O código foi restaurado no disco Blue sem reescrever o histórico. Como o
+volume usa exFAT, o Git mantém seus metadados no disco interno do Mac; no Blue
+ficam os arquivos do projeto e o apontador `.git`. Para mover o projeto para
+outro computador, exporte um bundle atualizado em vez de copiar apenas a pasta.
+Os arquivos auxiliares `._*` do macOS ficam fora do contexto de construção.
+
+Um clone limpo de teste executou o pipeline real sem Docker. Veja o
+[resultado nativo no Mac](evidencias/mac-nativo.md). O resultado não substitui
+o teste do Docker Compose.

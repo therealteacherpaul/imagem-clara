@@ -6,3 +6,7 @@ dist
 .env
 **/__pycache__
 deliverables
+
+# Metadados gerados pelo macOS em volumes exFAT
+._*
+**/._*
