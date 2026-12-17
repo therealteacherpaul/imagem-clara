@@ -1,0 +1,122 @@
+{
+  "health": {
+    "ok": true,
+    "modelFiles": true,
+    "audio": true,
+    "device": "cpu"
+  },
+  "descriptions": [
+    {
+      "image": "cafe.png",
+      "httpMs": 3715,
+      "original": "a cup of coffee sitting on a table",
+      "translated": "uma xícara de café sentado numa mesa",
+      "sourceLanguage": "en",
+      "targetLanguage": "pt-BR",
+      "times": {
+        "captionMs": 2769,
+        "translationMs": 942,
+        "totalMs": 3710
+      },
+      "nodePeakRssKiB": 1670344
+    },
+    {
+      "image": "cafe.png",
+      "httpMs": 671,
+      "original": "a cup of coffee sitting on a table",
+      "translated": "uma xícara de café sentado numa mesa",
+      "sourceLanguage": "en",
+      "targetLanguage": "pt-BR",
+      "times": {
+        "captionMs": 509,
+        "translationMs": 156,
+        "totalMs": 666
+      },
+      "nodePeakRssKiB": 1680712
+    },
+    {
+      "image": "chelsea.png",
+      "httpMs": 843,
+      "original": "a cat with a green and white stripe on it's face",
+      "translated": "um gato com uma faixa verde e branca na face",
+      "sourceLanguage": "en",
+      "targetLanguage": "pt-BR",
+      "times": {
+        "captionMs": 682,
+        "translationMs": 158,
+        "totalMs": 840
+      },
+      "nodePeakRssKiB": 1680712
+    }
+  ],
+  "invalid": {
+    "unsupported media": 415,
+    "invalid image": 400,
+    "invalid context": 400,
+    "blank audio": 400,
+    "overlong audio": 400,
+    "oversized upload": 413
+  },
+  "guidance": [
+    {
+      "httpMs": 2,
+      "valid": true,
+      "found": true,
+      "id": "ATV-01",
+      "answer": "Descreva o que o aluno precisa observar para realizar a atividade. Deixe de fora os detalhes que não ajudam a entender a instrução.",
+      "source": {
+        "label": "W3C WAI · Imagens informativas",
+        "url": "https://www.w3.org/WAI/tutorials/images/informative/"
+      },
+      "context": "A imagem é parte da atividade",
+      "question": "O que incluir na descrição?"
+    },
+    {
+      "httpMs": 6,
+      "valid": true,
+      "found": true,
+      "id": "DEC-01",
+      "answer": "Se a imagem só enfeita e não comunica conteúdo da atividade, não é necessário criar uma descrição para a versão final do material.",
+      "source": {
+        "label": "W3C WAI · Imagens decorativas",
+        "url": "https://www.w3.org/WAI/tutorials/images/decorative/"
+      },
+      "context": "A imagem só enfeita o material",
+      "question": "O que incluir na descrição?"
+    },
+    {
+      "httpMs": 2,
+      "valid": true,
+      "found": true,
+      "id": "ATV-02",
+      "answer": "Se a atividade depende de comparar a posição ou a cor dos objetos, inclua essa informação. Exemplo: uma caneca vermelha à esquerda e uma azul à direita. Confira se essa relação realmente aparece na foto.",
+      "source": {
+        "label": "W3C WAI · Imagens informativas",
+        "url": "https://www.w3.org/WAI/tutorials/images/informative/"
+      },
+      "context": "A imagem é parte da atividade",
+      "question": "Preciso mencionar posição ou cor?"
+    },
+    {
+      "httpMs": 1,
+      "valid": true,
+      "found": false,
+      "answer": "Não há orientação cadastrada para esta combinação. Escolha outra pergunta ou consulte a referência geral.",
+      "source": {
+        "label": "W3C WAI · Tutorial de imagens",
+        "url": "https://www.w3.org/WAI/tutorials/images/"
+      },
+      "context": "A imagem só enfeita o material",
+      "question": "Preciso mencionar posição ou cor?"
+    }
+  ],
+  "differentPhotosDifferentCaptions": true,
+  "audio": {
+    "seconds": 2.38,
+    "rateHz": 22050,
+    "bytes": 105004,
+    "httpMs": 448,
+    "synthesisMs": 382,
+    "ttsPeakRssKiB": 210020
+  }
+}

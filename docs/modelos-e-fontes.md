@@ -1,0 +1,9 @@
+# Modelos, dados e fontes
+
+- **Visão:** [Xenova/vit-gpt2-image-captioning](https://huggingface.co/Xenova/vit-gpt2-image-captioning/tree/077550ae0729f9af280c9d885ea9b0380fc8e815), encoder e decoder ONNX em 8 bits, card Apache-2.0. Inferência com Transformers.js no Node.
+- **Tradução:** [Xenova/opus-mt-en-ROMANCE](https://huggingface.co/Xenova/opus-mt-en-ROMANCE/tree/9d2ba69ac80c8e8453c3d9a1e2323a0e7b8ca3cd), exportação ONNX quantizada do [modelo original Helsinki-NLP](https://huggingface.co/Helsinki-NLP/opus-mt-en-ROMANCE), cujo card declara Apache-2.0. A direção usada é inglês para português brasileiro, com o marcador de destino `>>pt_BR<<`. A biblioteca avisa que o tokenizer rápido pode apresentar diferenças em relação ao Marian original.
+- **Voz:** [Piper](https://github.com/OHF-Voice/piper1-gpl), motor GPL-3.0-or-later fornecido como dependência do serviço Python. É baixado na instalação; não redistribuímos seus binários neste repositório. O [card da voz faber](https://huggingface.co/rhasspy/piper-voices/blob/614fc090ceb399b07c52e6c9e4c8cc6523a44b9f/pt/pt_BR/faber/medium/MODEL_CARD) informa PT-BR, 22.050 Hz e conjunto de dados CC0. Verifique termos do checkpoint e dependências antes de redistribuir pesos ou empacotar uma imagem pública.
+- **Base de conhecimento:** orientações próprias, redigidas em português a partir do [tutorial de imagens do W3C](https://www.w3.org/WAI/tutorials/images/). Cada linha aponta para a fonte correspondente. A base não copia texto nem faz scraping em tempo de execução.
+- **Fotos de demonstração:** [créditos e licenças](../examples/README.md).
+
+Os pesos não fazem parte do Git. O preparador baixa somente os arquivos necessários, por commit fixado, antes da primeira execução. A inferência usa os arquivos locais e não usa chaves nem endpoints de inferência pagos.

@@ -3,6 +3,8 @@ from pathlib import Path
 from threading import Lock
 from time import perf_counter
 import os
+import resource
+import sys
 import wave
 
 from flask import Flask, Response, jsonify, request
@@ -41,6 +43,7 @@ def speak():
             _voice.synthesize_wav(text.strip(), wav)
         return Response(result.getvalue(), mimetype="audio/wav", headers={
             "X-TTS-MS": str(round((perf_counter() - started) * 1000)),
+            "X-TTS-RSS-KIB": str(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // (1024 if sys.platform == "darwin" else 1)),
             "Cache-Control": "no-store",
         })
     except Exception:

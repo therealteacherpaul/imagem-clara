@@ -52,7 +52,8 @@ def main():
         seconds = wav.getnframes() / wav.getframerate()
         assert seconds > .15 and wav.getframerate() >= 16000
         report["audio"] = {"seconds": round(seconds, 2), "rateHz": wav.getframerate(), "bytes": len(sound),
-                           "httpMs": elapsed, "synthesisMs": int(headers.get("X-TTS-MS", "0"))}
+                           "httpMs": elapsed, "synthesisMs": int(headers.get("X-TTS-MS", "0")),
+                           "ttsPeakRssKiB": int(headers.get("X-TTS-RSS-KIB", "0"))}
     (a.out / "imagem-clara-exemplo-pt-br.wav").write_bytes(sound)
 
     for context, question, expected in [("atividade", "incluir", "ATV-01"), ("decorativa", "incluir", "DEC-01"),

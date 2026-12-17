@@ -48,7 +48,7 @@ app.post('/api/describe', (req, res, next) => {
     const translated = await translate(original);
     const t2 = performance.now();
     res.json({ original, translated, sourceLanguage: 'en', targetLanguage: 'pt-BR',
-      times: { captionMs: Math.round(t1 - t0), translationMs: Math.round(t2 - t1), totalMs: Math.round(t2 - t0) } });
+      times: { captionMs: Math.round(t1 - t0), translationMs: Math.round(t2 - t1), totalMs: Math.round(t2 - t0) }, nodePeakRssKiB: process.resourceUsage().maxRSS });
   } catch (err) {
     if (err instanceof ImageError) return res.status(400).json({ error: err.message });
     next(err);
@@ -67,7 +67,8 @@ app.post('/api/speak', async (req, res) => {
     }
     const audio = Buffer.from(await response.arrayBuffer());
     if (audio.toString('ascii', 0, 4) !== 'RIFF' || audio.length > 10_000_000) throw new Error('invalid WAV');
-    res.set('Content-Type', 'audio/wav').set('X-TTS-MS', response.headers.get('X-TTS-MS') || '0').send(audio);
+    res.set('Content-Type', 'audio/wav').set('X-TTS-MS', response.headers.get('X-TTS-MS') || '0')
+      .set('X-TTS-RSS-KIB', response.headers.get('X-TTS-RSS-KIB') || '0').send(audio);
   } catch (err) {
     console.error('Speech:', err.message);
     res.status(502).json({ error: 'Não foi possível gerar o áudio. Confira se o serviço de voz está ativo.' });

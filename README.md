@@ -1,0 +1,77 @@
+# Imagem Clara
+
+Webapp local que transforma uma imagem didática em **descrição em inglês, tradução editável em português e áudio em PT-BR**. Uma segunda área consulta orientações de acessibilidade de acordo com a função da imagem no material.
+
+[Como testar](#como-testar) · [Arquitetura](#arquitetura) · [Modelos e fontes](docs/modelos-e-fontes.md) · [Evidências e limites](docs/validacao.md)
+
+![Imagem Clara em execução: foto do café, descrição em inglês, revisão em português, player de áudio e consulta de orientação com fonte](docs/evidencias/interface.png)
+
+## Por que fiz este projeto
+
+Uma imagem pode servir pra ensinar algo, complementar uma explicação ou só decorar uma página. Uma legenda automática descreve o que o modelo percebe, mas não sabe quais detalhes importam para a atividade. Separei a **descrição gerada da foto** da **orientação consultada na base**, com fonte e espaço pra revisão humana.
+
+## Como testar
+
+### Docker Compose
+
+Requisitos: Docker Engine com Compose v2, espaço para build e conexão à internet **na primeira preparação**. Os modelos não vão para um provedor de inferência. A interface abre apenas no próprio computador.
+
+```sh
+docker compose up --build
+```
+
+Abra **http://localhost:3000**. O primeiro serviço, `models`, baixa os pesos no volume `models` e termina. Depois sobem `tts` e `app`. Em outra execução, os pesos já presentes são reaproveitados. Se a porta 3000 estiver ocupada, use `IMAGEM_PORT=3001 docker compose up --build` e abra `http://localhost:3001`. Para parar, use `docker compose down`; não use `-v` se quiser manter o volume de modelos.
+
+> O fluxo funcional foi validado em modo nativo Linux. O arquivo Compose passou pela validação do schema, mas ainda falta executar o build completo em um host com Docker. A seção abaixo reproduz o caminho que foi executado e testado.
+
+### Modo nativo
+
+Requisitos: Node 22.13+ (linha 22 ou 24), npm, Python 3.12, curl e Bash. Comandos para macOS/Linux:
+
+```sh
+ONNXRUNTIME_NODE_INSTALL_CUDA=skip npm ci --no-audit --no-fund
+python3 -m venv .runtime/venv
+.runtime/venv/bin/python -m pip install -r tts/requirements.txt
+python3 scripts/download-models.py
+npm run build
+scripts/start-native.sh
+```
+
+Abra **http://127.0.0.1:3000**. A interface e a API ficam no Node (3000); o Gunicorn serve Flask no endereço local de áudio (5001). O script encerra os dois processos ao parar. É possível configurar `MODEL_DIR` nos dois serviços e `TTS_URL`, `HOST` e `PORT` no Node quando executados diretamente.
+
+### Experiência de avaliação
+
+1. Selecione uma foto JPEG ou PNG de até 8 MB, como [café](examples/cafe.png). Clique em **Gerar descrição e tradução**.
+2. Compare inglês e português. Na amostra, a tradução automática ficou literal; revise para **“Uma xícara de café sobre uma mesa.”** e clique em **Gerar áudio em português**. [Escutar ou baixar a amostra WAV](docs/evidencias/descricao-revisada.wav).
+3. Sem trocar a foto, escolha **A imagem é parte da atividade → O que incluir na descrição?**. A consulta apresenta a orientação `ATV-01`.
+4. Troque só o contexto para **A imagem só enfeita o material**. A mesma pergunta retorna `DEC-01`, com outra resposta e fonte. Nesse contexto, **Preciso mencionar posição ou cor?** demonstra a mensagem de ausência de registro.
+5. Suba [a foto da gata Chelsea](examples/chelsea.png) para testar que a legenda muda. Não trate detalhes inventados pelo modelo como fatos.
+
+```sh
+npm test
+scripts/native-smoke.sh --image examples/cafe.png --image2 examples/chelsea.png
+```
+
+O smoke usa os serviços e os modelos reais. Gera JSON e WAV em `.runtime/smoke/`. Há também [um teste de interface](scripts/browser-smoke.py) para Chromium com Playwright disponível no ambiente de teste.
+
+## Arquitetura
+
+```text
+Navegador · React
+   └── Node.js · Express, arquivos React e API
+       ├── Transformers.js · ViT-GPT2 → descrição EN
+       ├── Transformers.js · Marian → tradução PT-BR
+       ├── SQLite · consulta parametrizada por contexto e pergunta
+       └── Flask/Gunicorn · Piper → WAV devolvido ao navegador
+```
+
+- `POST /api/describe`: valida e normaliza a imagem com Sharp, gera a legenda e traduz. A imagem fica em memória; não é arquivada.
+- `POST /api/speak`: envia o texto revisado para o serviço Python, que devolve áudio WAV. A interface não usa voz do navegador como substituto do modelo.
+- `GET /api/guidance/options` e `POST /api/guidance`: consultam opções e buscam uma das sete orientações no SQLite, incluindo fonte e código da ficha. O corpus é inicializado em memória a partir de dados versionados; não precisa de cadastro nem de serviço externo. Não usamos um LLM para inventar respostas.
+- `GET /api/health`: verifica arquivos essenciais e comunicação com o serviço de voz. Não substitui o teste de inferência de ponta a ponta.
+
+O Compose roda dois serviços de aplicação e um preparador que sai após baixar os pesos. A escolha por Transformers.js no Node reduz diferenças de navegador e concentra a medição em CPU. A rubrica prefere inferência de visão no navegador, mas não a exige. Usamos arquivos quantizados, limite de imagem, carregamento sob demanda e um processamento de visão por vez.
+
+## Limites e fase seguinte
+
+O app não certifica acessibilidade; a descrição automática precisa de revisão. A versão inicial cobre um par de tradução e uma voz. Fotos escuras, imagens com texto e cenas com vários objetos podem gerar legendas incompletas ou imprecisas. Não há câmera ao vivo, microfone, contas de usuário nem hospedagem pública. A prioridade é uma instalação limpa verificada e a captura do pitch a partir dessa versão.
