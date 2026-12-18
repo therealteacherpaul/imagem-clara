@@ -21,6 +21,8 @@ p.add_argument("--cup-photos", nargs=2, type=Path, metavar=("PRETA", "BRANCA"),
 p.add_argument("--cup-screenshots", nargs=2, type=Path, metavar=("PRETA", "BRANCA"),
                help="Prints privados opcionais da execução no navegador.")
 p.add_argument("--corrected-screenshot", type=Path, help="Print opcional da revisão manual no app.")
+p.add_argument("--translation-error-screenshot", type=Path,
+               help="Print opcional da tradução automática antes da revisão do inglês.")
 a = p.parse_args()
 for face, file in zip(("body", "strong"), a.font_names):
     pdfmetrics.registerFont(TTFont(face, str(a.fonts / file)))
@@ -118,6 +120,13 @@ if a.cup_screenshots:
                           mount("Teste 2. Xícara branca e azul: descrita como um prato de comida.", "small")]], colWidths=[251, 251])
     table.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("ALIGN", (0, 0), (-1, 0), "CENTER")]))
     story.append(table)
+if a.translation_error_screenshot:
+    story.extend([PageBreak(), mount("Apêndice · Erro na tradução para o inglês", "h"),
+                  mount("Depois de corrigir o português, cliquei em Inglês. O app devolveu “A white and blue cup with coffee, over a pyres.” A descrição já reconhecia a xícara, mas “pyres” não é a tradução de “pires”. A captura abaixo mostra o resultado automático, antes da revisão do inglês."),
+                  KeepTogether([
+                      Image(str(a.translation_error_screenshot), width=470, height=555, kind="proportional"),
+                      Spacer(1, 5),
+                      mount("Teste 2 antes da revisão em inglês. O player corresponde ao texto automático, ainda com erro.", "small")])])
 if a.corrected_screenshot:
     story.extend([PageBreak(), mount("Apêndice · Revisão do teste 2", "h"),
                   mount("A descrição original, “a plate of food on a table”, continuou visível. Primeiro, corrigi o campo editável em português para “Uma xícara branca e azul com café, sobre um pires.” e gerei o áudio a partir da revisão. O botão Inglês traduziu a revisão, mas errou “pires”. Corrigi o inglês para “A white and blue cup of coffee on a saucer.” e gerei o áudio de novo, sem alterar o português."),
