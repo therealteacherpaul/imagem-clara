@@ -16,7 +16,7 @@ for _ in {1..30}; do
     if (($#)); then
       "$@"
     else
-      printf '%s\n' 'Imagem Clara em http://127.0.0.1:3000 (Ctrl+C para parar).'
+      printf '%s\n' 'ViraFrase em http://127.0.0.1:3000 (Ctrl+C para parar).'
       wait "$node_pid"
     fi
     exit

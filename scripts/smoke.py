@@ -33,7 +33,7 @@ def main():
     status, _, body, _ = call("/api/health")
     assert status == 200, (status, body)
     status, _, html, _ = call("/")
-    assert status == 200 and b"<title>Imagem Clara" in html
+    assert status == 200 and b"<title>ViraFrase" in html
     health = json.loads(body)
     report = {"health": health, "descriptions": [], "invalid": {}, "guidance": []}
     for img in [a.image, a.image] + ([a.image2] if a.image2 else []):
@@ -55,7 +55,7 @@ def main():
         report["audio"] = {"seconds": round(seconds, 2), "rateHz": wav.getframerate(), "bytes": len(sound),
                            "httpMs": elapsed, "synthesisMs": int(headers.get("X-TTS-MS", "0")),
                            "ttsPeakRssKiB": int(headers.get("X-TTS-RSS-KIB", "0"))}
-    (a.out / "imagem-clara-exemplo-pt-br.wav").write_bytes(sound)
+    (a.out / "virafrase-exemplo-pt-br.wav").write_bytes(sound)
 
     revised = "Uma xícara branca e azul com café, sobre um pequeno prato."
     status, _, body, elapsed = call("/api/translate-to-english", {"text": revised})
@@ -73,7 +73,7 @@ def main():
         assert seconds > .15 and wav.getframerate() >= 16000
         report["englishAudio"] = {"seconds": round(seconds, 2), "rateHz": wav.getframerate(),
                                   "bytes": len(english), "httpMs": elapsed}
-    (a.out / "imagem-clara-exemplo-en-us.wav").write_bytes(english)
+    (a.out / "virafrase-exemplo-en-us.wav").write_bytes(english)
 
     for context, question, expected in [("atividade", "incluir", "ATV-01"), ("decorativa", "incluir", "DEC-01"),
                                           ("atividade", "posicao", "ATV-02"), ("decorativa", "posicao", None)]:

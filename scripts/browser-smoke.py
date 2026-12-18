@@ -131,7 +131,7 @@ with sync_playwright() as playwright:
     page.reload(wait_until="networkidle")
     assert not page.get_by_alt_text("Prévia do arquivo escolhido").is_visible()
     assert not page.get_by_label("Tradução editável").is_visible()
-    assert page.evaluate("Object.keys(localStorage)") == ["imagem-clara.guia-v1"]
+    assert page.evaluate("Object.keys(localStorage)") == ["virafrase.guia-v1"]
     assert not errors, errors
     small = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
     if a.loopback_only: small.route("**/*", guard)

@@ -1,4 +1,4 @@
-name: imagem-clara
+name: virafrase
 services:
   models:
     build:

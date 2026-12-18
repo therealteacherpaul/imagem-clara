@@ -1,3 +1,4 @@
+import brandIcon from './brand/virafrase-mark.svg';
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './style.css';
@@ -31,7 +32,7 @@ function PanelTitle({ number, title, subtitle }) {
     <h2>{title}</h2><p>{subtitle}</p></div></header>;
 }
 
-const GUIDE_KEY = 'imagem-clara.guia-v1';
+const GUIDE_KEY = 'virafrase.guia-v1';
 
 function QuickGuide({ dialog, onClose }) {
   return <dialog ref={dialog} className="quick-guide" aria-labelledby="guide-title" onClose={onClose}>
@@ -55,7 +56,7 @@ function QuickGuide({ dialog, onClose }) {
 function About() {
   return <section id="sobre" className="panel about" aria-labelledby="about-title">
     <h2 id="about-title">Sobre e como usar</h2>
-    <p>O Imagem Clara ajuda a preparar descrições para materiais didáticos. Ele gera um rascunho que tu podes revisar antes de usar em aula.</p>
+    <p>O ViraFrase ajuda a preparar descrições para materiais didáticos. Ele gera um rascunho que tu podes revisar antes de usar em aula.</p>
     <div className="about-columns">
       <div>
         <h3>O que faz</h3>
@@ -203,7 +204,7 @@ function App() {
 
   return <>
     <header className="mast"><div className="frame mast-inner">
-      <a className="wordmark" href="/" aria-label="Imagem Clara, início"><span className="mark" aria-hidden="true">◉</span>Imagem Clara</a>
+      <a className="wordmark" href="/" aria-label="ViraFrase, início"><img className="mark" src={brandIcon} alt="" width="35" height="35" />ViraFrase</a>
       <nav className="mast-links" aria-label="Ajuda">
         <a href="#sobre">Sobre e como usar</a>
         <button type="button" ref={guideTrigger} onClick={() => dialog.current?.showModal()}>Guia rápido</button>
@@ -266,7 +267,7 @@ function App() {
             {audio && audioUrl && <div className="listen">
               <p className="field-title">Áudio em {audio.language === 'en-US' ? 'inglês' : 'português'}</p>
               <audio aria-label={audio.language === 'en-US' ? 'Áudio da descrição em inglês' : 'Áudio da descrição em português'} controls src={audioUrl} />
-              <a href={audioUrl} download={`imagem-clara-descricao-${audio.language.toLowerCase()}.wav`}>Baixar WAV</a>
+              <a href={audioUrl} download={`virafrase-descricao-${audio.language.toLowerCase()}.wav`}>Baixar WAV</a>
             </div>}
           </div>}
           {photoError && <p className="error" role="alert">{photoError}</p>}

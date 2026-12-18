@@ -102,5 +102,5 @@ app.use((err, _req, res, next) => {
   res.status(503).json({ error: 'Não foi possível processar. Confira se os modelos locais foram preparados e tente novamente.' });
 });
 const port = Number(process.env.PORT || 3000);
-const server = app.listen(port, process.env.HOST || '127.0.0.1', () => console.log(`Imagem Clara: porta ${port}`));
+const server = app.listen(port, process.env.HOST || '127.0.0.1', () => console.log(`ViraFrase: porta ${port}`));
 for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => server.close(() => { db.close(); process.exit(0); }));
