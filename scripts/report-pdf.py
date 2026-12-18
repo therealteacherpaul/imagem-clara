@@ -14,6 +14,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import SimpleDocTemplate, Paragraph, PageBreak, Spacer, Image, KeepTogether, Table, TableStyle
 
 p = argparse.ArgumentParser()
+p.add_argument("--logo", type=Path, help="PNG opcional da marca ViraFrase.")
 p.add_argument("--out", default="deliverables/ViraFrase - Relatório de entrega.pdf")
 p.add_argument("--fonts", type=Path, default=Path("/usr/share/fonts/truetype/liberation"))
 p.add_argument("--font-names", nargs=2, default=["LiberationSans-Regular.ttf", "LiberationSans-Bold.ttf"])
@@ -29,10 +30,10 @@ a = p.parse_args()
 for face, file in zip(("body", "strong"), a.font_names):
     pdfmetrics.registerFont(TTFont(face, str(a.fonts / file)))
 pdfmetrics.registerFontFamily("body", normal="body", bold="strong", italic="body", boldItalic="strong")
-deep = colors.HexColor("#143B32")
-light = colors.HexColor("#EDF5EC")
-ink = colors.HexColor("#1F302A")
-muted = colors.HexColor("#415A50")
+deep = colors.HexColor("#142742")
+light = colors.HexColor("#F5EDDC")
+ink = colors.HexColor("#172941")
+muted = colors.HexColor("#435571")
 pstyles = {
     "title": ParagraphStyle("title", fontName="strong", fontSize=30, leading=33, textColor=deep, spaceAfter=13),
     "sub": ParagraphStyle("sub", fontName="strong", fontSize=10, leading=15, textColor=muted, spaceAfter=7),
@@ -47,7 +48,7 @@ def mount(text, key="p"):
     def link(m):
         label, uri = m.group(1), m.group(2)
         if uri.startswith("https://"):
-            return f'<a href="{uri}" color="#175845"><u>{label}</u></a>'
+            return f'<a href="{uri}" color="#274f78"><u>{label}</u></a>'
         return f'<b>{label}</b>'
     text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", link, text)
     text = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", text)
@@ -62,10 +63,12 @@ def title_block():
 
 def footer(canvas, doc):
     w, _ = A4
-    canvas.setStrokeColor(light); canvas.line(44, 42, w-44, 42)
+    canvas.setStrokeColor(colors.HexColor("#D5AF62")); canvas.line(44, 42, w-44, 42)
     canvas.setFont("body", 8.5); canvas.setFillColor(muted)
     canvas.drawString(44, 28, "ViraFrase   ·   Relatório de entrega")
     canvas.drawRightString(w-44, 28, str(doc.page))
+    if doc.page == 1 and a.logo:
+        canvas.drawImage(str(a.logo), w-108, A4[1]-109, 56, 56, mask="auto")
 
 def cup_comparison(photos):
     images = []
