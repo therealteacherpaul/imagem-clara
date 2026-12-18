@@ -4,12 +4,23 @@
   "automaticTranslation": "uma xícara de café sentado numa mesa",
   "editedForAudio": "Uma xícara de café sobre uma mesa.",
   "wavDecoded": true,
+  "audioLanguages": [
+    "pt-BR",
+    "en-US"
+  ],
+  "englishFromEditedPortuguese": "A cup of coffee on a table.",
+  "englishReviewedBeforeNewWav": "A cup of coffee on a saucer.",
   "contextChange": [
     "ATV-01",
     "DEC-01"
   ],
   "noHit": true,
   "mobileNoHorizontalOverflow": true,
-  "browserVersion": "158.0.8127.0",
-  "browserErrors": []
+  "fixedExamples": 6,
+  "firstRunGuideCanBeDismissedAndReopened": true,
+  "uploadedPhotoNotRestoredAfterReload": true,
+  "browserVersion": "159.0.8154.108",
+  "browserErrors": [],
+  "browserLoopbackOnly": true,
+  "externalPageRequests": []
 }

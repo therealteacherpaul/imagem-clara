@@ -127,3 +127,7 @@ Mac Apple Silicon passou com duas fotos, descrição, tradução nas duas
 direções, WAV nos dois idiomas e consulta ao SQLite. O Docker reaproveitou
 o cache local de build; o volume de modelos foi preparado do zero.
 [Saída do teste](evidencias/download-publico-smoke.json).
+
+## Nova identidade do ViraFrase
+
+Validei o novo título, a logo e o favicon no app executado com Docker no Mac Apple Silicon. Repeti o fluxo da biblioteca e do upload, a revisão nos dois idiomas, a geração dos dois WAVs, as nove combinações do SQLite e o teste em tela estreita. A demonstração técnica e os prints foram recapturados nesta versão. Os testes automatizados da API e da validação de imagens também passaram.
