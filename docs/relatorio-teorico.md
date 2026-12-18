@@ -1,4 +1,4 @@
-# Imagem Clara: descrição de imagens didáticas
+# ViraFrase: descrição de imagens didáticas
 
 **IA Generativa Avançada · Inteligência Artificial e Automação · UniFECAF**  
 **Paulo Ricardo Takara Stefens**
@@ -7,7 +7,7 @@
 
 Quando preparo uma aula de inglês e escolho uma foto para trabalhar vocabulário, ainda preciso transformar o que está na imagem numa frase curta que a turma consiga entender. Saber que é uma xícara não resolve tudo: às vezes basta dizer *a cup of coffee*; em outra atividade, a cor ou a posição do objeto é o que o aluno precisa observar. A dificuldade que identifiquei foi criar esse primeiro texto no idioma-alvo sem usar palavras mais difíceis do que o necessário, nem perder o detalhe que dá sentido à atividade.
 
-Meu objetivo com o Imagem Clara foi ajudar o professor a sair da página em branco: gerar uma descrição de partida em inglês, oferecer uma tradução em português para conferência e permitir que a descrição seja ouvida. A decisão sobre quais palavras usar e o que destacar continua com quem conhece a turma. O app não mede o nível do aluno nem garante que a legenda automática use o vocabulário adequado.
+Meu objetivo com o ViraFrase foi ajudar o professor a sair da página em branco: gerar uma descrição de partida em inglês, oferecer uma tradução em português para conferência e permitir que a descrição seja ouvida. A decisão sobre quais palavras usar e o que destacar continua com quem conhece a turma. O app não mede o nível do aluno nem garante que a legenda automática use o vocabulário adequado.
 
 ## O que a pesquisa mudou no projeto
 
@@ -21,7 +21,7 @@ Organizei a experiência em dois blocos. No primeiro, escolho um dos seis exempl
 
 No React, mostro a prévia e os resultados. No Node.js, preparo a imagem com Sharp e uso Transformers.js com modelos ONNX quantizados: ViT-GPT2 para a descrição, Marian OPUS-MT EN→ROMANCE para o rascunho em português e Marian OPUS-MT ROMANCE→EN para traduzir a revisão. No Flask, o Piper gera o WAV com as vozes faber (PT-BR) e lessac (EN-US). Mantive apenas o par inglês e português do Brasil, com execução local em CPU para não depender de GPU nem de uma API paga.
 
-![Figura 1. Tela real do Imagem Clara: biblioteca, descrição editável, áudio e consulta de orientação.](evidencias/interface-audio-bilingue.png)
+![Figura 1. Tela real do ViraFrase: biblioteca, descrição editável, áudio e consulta de orientação.](evidencias/interface-audio-bilingue.png)
 
 ## O que a consulta ao SQLite faz
 
@@ -51,4 +51,4 @@ Antes de disponibilizar o app para outros professores, eu testaria o fluxo com t
 
 [Transformers.js](https://huggingface.co/docs/transformers.js/index) · [ViT-GPT2](https://huggingface.co/Xenova/vit-gpt2-image-captioning) · [Marian OPUS-MT](https://huggingface.co/Helsinki-NLP/opus-mt-en-ROMANCE) · [Piper](https://github.com/OHF-Voice/piper1-gpl) · [Docker Compose](https://docs.docker.com/compose/)
 
-[README e código do projeto (GitHub, acesso público).](https://github.com/therealteacherpaul/imagem-clara/tree/feat/biblioteca-e-guia)
+[README e código do projeto (GitHub, acesso público).](https://github.com/therealteacherpaul/virafrase/tree/feat/biblioteca-e-guia)

@@ -1,10 +1,12 @@
-# Imagem Clara
+# ViraFrase
+
+<img src="web/brand/virafrase-mark.svg" width="72" alt="Ícone do ViraFrase">
 
 Webapp local que transforma uma imagem didática em **descrição em inglês, tradução editável em português e áudio em PT-BR ou inglês dos EUA**. Uma segunda área consulta orientações de acessibilidade de acordo com a função da imagem no material.
 
 [Como testar](#como-testar) · [Arquitetura](#arquitetura) · [Modelos e fontes](docs/modelos-e-fontes.md) · [Evidências e limites](docs/validacao.md) · [Demo técnica (34 s)](docs/evidencias/demo-tecnica.mp4) · [Levar pro Mac](docs/migracao-mac.md)
 
-![Imagem Clara em execução: foto do café, descrição em inglês, revisão em português, player de áudio e consulta de orientação com fonte](docs/evidencias/interface-audio-bilingue.png)
+![ViraFrase em execução: foto do café, descrição em inglês, revisão em português, player de áudio e consulta de orientação com fonte](docs/evidencias/interface-audio-bilingue.png)
 
 ## Por que fiz este projeto
 
@@ -22,7 +24,7 @@ Em **Sobre e como usar**, explico os limites: o modelo pode errar ou inventar de
 
 ### Docker Compose
 
-[Baixe o ZIP da versão de entrega](https://github.com/therealteacherpaul/imagem-clara/archive/refs/heads/feat/biblioteca-e-guia.zip), extraia no disco interno e abra o terminal na pasta extraída. Não precisa de login no GitHub nem de chave de API.
+[Baixe o ZIP da versão de entrega](https://github.com/therealteacherpaul/virafrase/archive/refs/heads/feat/biblioteca-e-guia.zip), extraia no disco interno e abra o terminal na pasta extraída. Não precisa de login no GitHub nem de chave de API.
 
 Requisitos: Docker Engine com Compose v2, espaço para build e conexão à internet **na primeira preparação**. Os modelos não vão para um provedor de inferência. A interface abre apenas no próprio computador.
 

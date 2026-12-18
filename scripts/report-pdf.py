@@ -14,7 +14,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import SimpleDocTemplate, Paragraph, PageBreak, Spacer, Image, KeepTogether, Table, TableStyle
 
 p = argparse.ArgumentParser()
-p.add_argument("--out", default="deliverables/Imagem Clara - Relatório de entrega.pdf")
+p.add_argument("--out", default="deliverables/ViraFrase - Relatório de entrega.pdf")
 p.add_argument("--fonts", type=Path, default=Path("/usr/share/fonts/truetype/liberation"))
 p.add_argument("--font-names", nargs=2, default=["LiberationSans-Regular.ttf", "LiberationSans-Bold.ttf"])
 p.add_argument("--cup-photos", nargs=2, type=Path, metavar=("PRETA", "BRANCA"),
@@ -55,7 +55,7 @@ def mount(text, key="p"):
 
 def title_block():
     return [mount("UNIFECAF · IA GENERATIVA AVANÇADA", "sub"),
-            mount("Imagem Clara", "title"),
+            mount("ViraFrase", "title"),
             mount("Descrição de imagens didáticas, tradução e síntese de voz", "sub"),
             mount("Paulo Ricardo Takara Stefens · Inteligência Artificial e Automação", "small"),
             Spacer(1, 13)]
@@ -64,7 +64,7 @@ def footer(canvas, doc):
     w, _ = A4
     canvas.setStrokeColor(light); canvas.line(44, 42, w-44, 42)
     canvas.setFont("body", 8.5); canvas.setFillColor(muted)
-    canvas.drawString(44, 28, "Imagem Clara   ·   Relatório de entrega")
+    canvas.drawString(44, 28, "ViraFrase   ·   Relatório de entrega")
     canvas.drawRightString(w-44, 28, str(doc.page))
 
 def cup_comparison(photos):
@@ -116,7 +116,7 @@ for block in re.split(r"\n\s*\n", body.strip()):
             story.append(cup_comparison(a.cup_photos))
 if a.cup_screenshots:
     story.extend([PageBreak(), mount("Apêndice · Comprovação dos testes", "h"),
-                  mount("Telas do Imagem Clara após enviar os dois arquivos originais no navegador. A descrição em inglês e a tradução aparecem como o app devolveu, antes de qualquer edição.")])
+                  mount("Telas do ViraFrase após enviar os dois arquivos originais no navegador. A descrição em inglês e a tradução aparecem como o app devolveu, antes de qualquer edição.")])
     imgs = [Image(str(path), width=240, height=550, kind="proportional") for path in a.cup_screenshots]
     table = Table([imgs, [mount("Teste 1. Xícara preta: reconhecida, com descrição imprecisa da posição da flor.", "small"),
                           mount("Teste 2. Xícara branca e azul: descrita como um prato de comida.", "small")]], colWidths=[251, 251])
@@ -181,5 +181,5 @@ if a.sqlite_matrix:
 dest = Path(a.out)
 dest.parent.mkdir(parents=True, exist_ok=True)
 doc = SimpleDocTemplate(str(dest), pagesize=A4, leftMargin=44, rightMargin=44, topMargin=43, bottomMargin=55,
-                        title="Imagem Clara | Documento teórico", author="Paulo Ricardo Takara Stefens")
+                        title="ViraFrase | Documento teórico", author="Paulo Ricardo Takara Stefens")
 doc.build(story, onFirstPage=footer, onLaterPages=footer)

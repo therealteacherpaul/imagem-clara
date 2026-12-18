@@ -91,7 +91,7 @@ timeline.append(f"file 'frame-{len(frames)-1:05d}.jpg'")
 timeline_path = a.out / "frames.ffconcat"
 timeline_path.write_text("ffconcat version 1.0\n" + "\n".join(timeline) + "\n")
 audio_delay = round((marks["play_audio"]-first)*1000)
-out = a.out / "Imagem Clara - demonstracao tecnica.mp4"
+out = a.out / "ViraFrase - demonstracao tecnica.mp4"
 subprocess.run(["ffmpeg","-hide_banner","-loglevel","error","-y","-f","concat","-safe","0","-i",str(timeline_path),
                 "-i",str(wave_path),"-vf","fps=25,format=yuv420p","-af",f"adelay={audio_delay}:all=1,apad",
                 "-t",str(round(marks["end"]-first,3)),"-shortest","-c:v","libx264","-crf","21","-preset","fast",

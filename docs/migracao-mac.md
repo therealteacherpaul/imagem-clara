@@ -1,4 +1,4 @@
-# Levar o Imagem Clara para o Mac
+# Levar o ViraFrase para o Mac
 
 ## O que já está preparado
 
@@ -8,7 +8,7 @@ Isso reduz o risco de descobrir uma dependência sem pacote ARM no primeiro buil
 
 ## Quando o Mac estiver disponível
 
-1. Clone o repositório do GitHub depois que ele for publicado, ou use o arquivo `.git.bundle` do projeto com `git clone caminho/Imagem-Clara.git.bundle Imagem-Clara`. O bundle preserva os commits, diferente do ZIP que serve para leitura.
+1. Clone o repositório do GitHub depois que ele for publicado, ou use o arquivo `.git.bundle` do projeto com `git clone caminho/ViraFrase.git.bundle ViraFrase`. O bundle preserva os commits, diferente do ZIP que serve para leitura.
 2. Confirme a arquitetura com `uname -m`. Se a resposta for `arm64`, deixe o Docker usar a arquitetura nativa; não force `linux/amd64` antes de testar.
 3. Tenha Docker Engine/Compose v2 disponível. Em caso de instalação pendente, faça a configuração do Docker para Mac antes dos passos seguintes.
 4. Na pasta do projeto, rode `docker compose config --quiet` e depois `docker compose up --build`. O primeiro preparo precisa de rede e espaço para as imagens e os modelos.
@@ -35,7 +35,7 @@ o código e os commits no lugar e prepare a saída de build a partir do último
 commit, no disco interno. Rode na raiz do repositório, com Docker aberto:
 
 ```bash
-stage="$(mktemp -d "$HOME/imagem-clara-build.XXXXXXXX")"
+stage="$(mktemp -d "$HOME/virafrase-build.XXXXXXXX")"
 git archive HEAD | tar -xf - -C "$stage"
 cd "$stage"
 docker compose up --build -d --wait

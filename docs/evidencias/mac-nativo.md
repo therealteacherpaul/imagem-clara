@@ -1,4 +1,4 @@
-# Imagem Clara: teste nativo no Mac
+# ViraFrase: teste nativo no Mac
 
 Ambiente: macOS arm64 (Apple Silicon), Node v24.11.1 e Python 3.14.3.
 Execução local, em CPU, com modelos reais e sem Docker.
