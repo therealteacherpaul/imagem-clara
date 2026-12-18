@@ -86,7 +86,7 @@ function App() {
   const preview = useObjectUrl(file);
   const [result, setResult] = useState(null);
   const [draft, setDraft] = useState('');
-  const [spokenEnglish, setSpokenEnglish] = useState('');
+  const [spokenEnglish, setSpokenEnglish] = useState(null);
   const [audio, setAudio] = useState(null);
   const audioUrl = useObjectUrl(audio?.blob);
   const [stage, setStage] = useState('');
@@ -118,7 +118,7 @@ function App() {
   }
 
   function resetPhoto() {
-    setResult(null); setDraft(''); setSpokenEnglish(''); setAudio(null); setFile(null); setPhotoError('');
+    setResult(null); setDraft(''); setSpokenEnglish(null); setAudio(null); setFile(null); setPhotoError('');
     setActiveExample('');
   }
 
@@ -151,12 +151,25 @@ function App() {
 
   async function describe() {
     if (!file || stage) return;
-    setPhotoError(''); setResult(null); setDraft(''); setSpokenEnglish(''); setAudio(null); setStage('descrição');
+    setPhotoError(''); setResult(null); setDraft(''); setSpokenEnglish(null); setAudio(null); setStage('descrição');
     try {
       const response = await request('/api/describe', { method: 'POST', headers: { 'Content-Type': file.type }, body: file });
       const data = await response.json();
       setResult(data); setDraft(data.translated);
     } catch (err) { setPhotoError(err.message); }
+    finally { setStage(''); }
+  }
+
+  async function synthesize(speechText, language) {
+    const response = await request('/api/speak', jsonPost({ text: speechText, language }));
+    setAudio({ language, blob: await response.blob() });
+  }
+
+  async function repeatReviewedEnglish() {
+    if (!spokenEnglish?.trim() || stage) return;
+    setPhotoError(''); setAudio(null); setStage('áudio');
+    try { await synthesize(spokenEnglish.trim(), 'en-US'); }
+    catch (err) { setPhotoError(err.message); }
     finally { setStage(''); }
   }
 
@@ -174,7 +187,7 @@ function App() {
         setSpokenEnglish(english);
         setStage('áudio');
       }
-      setAudio({ language, blob: await (await request('/api/speak', jsonPost({ text: speechText, language }))).blob() });
+      await synthesize(speechText, language);
     } catch (err) { setPhotoError(err.message); }
     finally { setStage(''); }
   }
@@ -229,7 +242,7 @@ function App() {
           {result && <div className="outputs">
             <p className="field-title">Descrição original · inglês</p><p className="English" lang="en">{result.original}</p>
             <label htmlFor="draft" className="inputlabel">Tradução editável · português</label>
-            <textarea id="draft" value={draft} disabled={!!stage} onChange={e => { setDraft(e.target.value); setSpokenEnglish(''); setAudio(null); }}
+            <textarea id="draft" value={draft} disabled={!!stage} onChange={e => { setDraft(e.target.value); setSpokenEnglish(null); setAudio(null); }}
               rows="3" maxLength="700" />
             <fieldset className="voice-options">
               <legend className="field-title">Gerar áudio em:</legend>
@@ -241,9 +254,13 @@ function App() {
             <p className="subtle">Em inglês, o áudio lê a tradução do teu texto revisado, não a descrição original.</p>
             <span className="timing" aria-label="Tempo de processamento">Descrição: {(result.times.totalMs / 1000).toFixed(1).replace('.', ',')} s</span>
             {stage === 'tradução do áudio' && <p className="state" role="status">Traduzindo o texto revisado para o inglês.</p>}
-            {spokenEnglish && <div className="spoken-english" aria-live="polite">
-              <p className="field-title">Texto da narração em inglês</p>
-              <p lang="en">{spokenEnglish}</p>
+            {spokenEnglish !== null && <div className="spoken-english">
+              <label className="inputlabel" htmlFor="spoken-english">Texto da narração em inglês</label>
+              <textarea id="spoken-english" lang="en" rows="2" maxLength="700" value={spokenEnglish}
+                disabled={!!stage} onChange={e => { setSpokenEnglish(e.target.value); if (audio?.language === 'en-US') setAudio(null); }} />
+              <div className="row">
+                <button type="button" className="secondary" disabled={!spokenEnglish.trim() || !!stage} onClick={repeatReviewedEnglish}>Gerar áudio com este inglês</button>
+              </div>
             </div>}
             {stage === 'áudio' && <p className="state" role="status">Gerando áudio no serviço local.</p>}
             {audio && audioUrl && <div className="listen">
