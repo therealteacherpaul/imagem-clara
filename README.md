@@ -50,12 +50,12 @@ Abra **http://127.0.0.1:3000**. A interface e a API ficam no Node (3000); o Guni
 ### Qual texto cada botão lê?
 
 - **Português:** lê o conteúdo atual do campo editável, incluindo as correções feitas antes de gerar o áudio.
-- **Inglês:** lê a descrição original gerada pela IA. Não traduz de volta o que foi digitado em português. Se a legenda original estiver errada, o áudio em inglês vai repetir esse erro.
+- **Inglês:** traduz localmente o texto atual do campo editável para inglês e gera o áudio com essa tradução. A frase narrada aparece abaixo dos botões. Se a tradução errar, edite esse campo e clique em **Gerar áudio com este inglês**. A legenda original fica visível para comparação e não é usada pelo botão.
 
 ### Experiência de avaliação
 
 1. Escolha **Xícara de café** na biblioteca ou envie uma foto JPEG ou PNG de até 8 MB. Clique em **Gerar descrição e tradução**.
-2. Compare inglês e português. Na amostra, a tradução automática ficou literal; revise para **“Uma xícara de café sobre uma mesa.”** e clique em **Português** sob **Gerar áudio em:**. O botão **Inglês** lê a descrição original. [Escutar ou baixar a amostra WAV](docs/evidencias/descricao-revisada.wav).
+2. Compare inglês e português. Na amostra, a tradução automática ficou literal; revise para **“Uma xícara de café sobre uma mesa.”** e clique em **Português** sob **Gerar áudio em:**. O botão **Inglês** traduz e lê o texto revisado. [Escutar ou baixar a amostra WAV](docs/evidencias/descricao-revisada.wav).
 3. Sem trocar a foto, escolha **A imagem é parte da atividade → O que incluir na descrição?**. A consulta apresenta a orientação `ATV-01`.
 4. Troque só o contexto para **A imagem só enfeita o material**. A mesma pergunta retorna `DEC-01`, com outra resposta e fonte. Nesse contexto, **Preciso mencionar posição ou cor?** demonstra a mensagem de ausência de registro.
 5. Suba [a foto da gata Chelsea](examples/chelsea.png) para testar que a legenda muda. Não trate detalhes inventados pelo modelo como fatos.
@@ -73,13 +73,14 @@ O smoke usa os serviços e os modelos reais. Gera JSON e WAV em `.runtime/smoke/
 Navegador · React
    └── Node.js · Express, arquivos React e API
        ├── Transformers.js · ViT-GPT2 → descrição EN
-       ├── Transformers.js · Marian → tradução PT-BR
+       ├── Transformers.js · Marian → tradução EN ↔ PT-BR
        ├── SQLite · consulta parametrizada por contexto e pergunta
        └── Flask/Gunicorn · Piper → WAV devolvido ao navegador (PT-BR ou EN-US)
 ```
 
 - `POST /api/describe`: valida e normaliza a imagem com Sharp, gera a legenda e traduz. A imagem fica em memória; não é arquivada.
-- `POST /api/speak`: envia ao serviço Python a descrição original em inglês ou o texto em português revisado, que devolve áudio WAV. A interface não usa voz do navegador como substituto do modelo.
+- `POST /api/translate-to-english`: traduz localmente o texto revisado em português.
+- `POST /api/speak`: envia o texto escolhido ao serviço Python, que devolve áudio WAV. A interface não usa voz do navegador como substituto do modelo.
 - `GET /api/guidance/options` e `POST /api/guidance`: consultam opções e buscam uma das sete orientações no SQLite, incluindo fonte e código da ficha. O corpus é inicializado em memória a partir de dados versionados; não precisa de cadastro nem de serviço externo. Não usamos um LLM para inventar respostas.
 - `GET /api/health`: verifica arquivos essenciais e comunicação com o serviço de voz. Não substitui o teste de inferência de ponta a ponta.
 
@@ -87,4 +88,4 @@ O Compose roda dois serviços de aplicação e um preparador que sai após baixa
 
 ## Limites e fase seguinte
 
-O app não certifica acessibilidade; a descrição automática precisa de revisão. A versão inicial cobre uma direção de tradução (EN → PT-BR) e duas vozes locais. Fotos escuras, imagens com texto e cenas com vários objetos podem gerar legendas incompletas ou imprecisas. Não há câmera ao vivo, microfone, contas de usuário nem hospedagem pública. A prioridade é uma instalação limpa verificada e a captura do pitch a partir dessa versão.
+O app não certifica acessibilidade; a descrição automática precisa de revisão. A versão inicial cobre inglês e português do Brasil, com as duas direções de tradução e duas vozes locais. Fotos escuras, imagens com texto e cenas com vários objetos podem gerar legendas incompletas ou imprecisas. Não há câmera ao vivo, microfone, contas de usuário nem hospedagem pública. A prioridade é uma instalação limpa verificada e a captura do pitch a partir dessa versão.

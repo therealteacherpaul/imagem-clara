@@ -57,8 +57,14 @@ def main():
                            "ttsPeakRssKiB": int(headers.get("X-TTS-RSS-KIB", "0"))}
     (a.out / "imagem-clara-exemplo-pt-br.wav").write_bytes(sound)
 
+    revised = "Uma xícara branca e azul com café, sobre um pequeno prato."
+    status, _, body, elapsed = call("/api/translate-to-english", {"text": revised})
+    assert status == 200, (status, body)
+    english_text = json.loads(body)["english"]
+    assert all(token in english_text.casefold() for token in ["coffee", "cup", "small plate"]), english_text
+    report["reverseTranslation"] = {"editedPortuguese": revised, "spokenEnglish": english_text, "httpMs": elapsed}
     status, headers, english, elapsed = call("/api/speak", {
-        "text": report["descriptions"][0]["original"], "language": "en-US",
+        "text": english_text, "language": "en-US",
     })
     assert status == 200 and headers.get("X-Audio-Language") == "en-US", (status, headers)
     assert headers.get_content_type() == "audio/wav" and sound != english
@@ -82,6 +88,8 @@ def main():
         ("invalid context", "/api/guidance", {"context": "xyz", "question": "incluir"}, None, 400),
         ("blank audio", "/api/speak", {"text": "  "}, None, 400),
         ("overlong audio", "/api/speak", {"text": "a" * 701}, None, 400),
+        ("blank edited text", "/api/translate-to-english", {"text": " "}, None, 400),
+        ("overlong edited text", "/api/translate-to-english", {"text": "a" * 701}, None, 400),
         ("unsupported audio language", "/api/speak", {"text": "Olá", "language": "fr-FR"}, None, 400),
         ("invalid audio language type", "/api/speak", {"text": "Olá", "language": {}}, None, 400),
         ("oversized upload", "/api/describe", bytes(8 * 1024 * 1024 + 1), "image/png", 413)

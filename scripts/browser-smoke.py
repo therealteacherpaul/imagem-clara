@@ -80,11 +80,19 @@ with sync_playwright() as playwright:
     page.get_by_role("button", name="Consultar base").click()
     page.get_by_text("ORIENTAÇÃO ATV-01", exact=True).wait_for()
     page.screenshot(path=a.out / "interface.png", full_page=True)
-    with page.expect_response("**/api/speak") as en_call:
-        page.get_by_role("button", name="Inglês", exact=True).click()
+    with page.expect_response("**/api/translate-to-english", timeout=120_000) as translation_call:
+        with page.expect_response("**/api/speak", timeout=120_000) as en_call:
+            page.get_by_role("button", name="Inglês", exact=True).click()
+    translation = translation_call.value
+    assert translation.ok
+    assert translation.request.post_data_json == {"text": "Uma xícara de café sobre uma mesa."}
+    spoken_english = translation.json()["english"]
+    assert "cup" in spoken_english.lower() and "coffee" in spoken_english.lower()
+    expect(page.get_by_label("Texto da narração em inglês")).to_have_value(spoken_english)
+    expect(page.locator("p.English")).to_have_text(original)
     en_response = en_call.value
     assert en_response.headers.get("x-audio-language") == "en-US"
-    assert en_response.request.post_data_json == {"text": original, "language": "en-US"}
+    assert en_response.request.post_data_json == {"text": spoken_english, "language": "en-US"}
     page.get_by_label("Áudio da descrição em inglês").wait_for()
     expect(page.locator("audio")).to_have_js_property("readyState", 4, timeout=20_000)
     with page.expect_download() as dl:
@@ -94,6 +102,18 @@ with sync_playwright() as playwright:
     with wave.open(str(a.out / "english-caption.wav")) as wav:
         assert wav.getnframes() / wav.getframerate() > 0.15
     assert (a.out / "english-caption.wav").read_bytes() != (a.out / "descricao-revisada.wav").read_bytes()
+    revised_english = "A cup of coffee on a saucer."
+    page.get_by_label("Texto da narração em inglês").fill(revised_english)
+    expect(page.get_by_label("Áudio da descrição em inglês")).to_have_count(0)
+    with page.expect_response("**/api/speak") as edited_en_call:
+        page.get_by_role("button", name="Gerar áudio com este inglês", exact=True).click()
+    assert edited_en_call.value.ok
+    assert edited_en_call.value.request.post_data_json == {"text": revised_english, "language": "en-US"}
+    expect(draft).to_have_value("Uma xícara de café sobre uma mesa.")
+    expect(page.get_by_label("Áudio da descrição em inglês")).to_have_js_property("readyState", 4, timeout=20_000)
+    draft.fill("Uma caneca de café.")
+    expect(page.get_by_label("Áudio da descrição em inglês")).to_have_count(0)
+    expect(page.locator(".spoken-english")).to_have_count(0)
     page.get_by_label("Como a imagem será usada?").select_option("decorativa")
     page.get_by_role("button", name="Consultar base").click()
     page.get_by_text("ORIENTAÇÃO DEC-01", exact=True).wait_for()
@@ -122,7 +142,7 @@ with sync_playwright() as playwright:
     assert not external, external
     (a.out / "browser-smoke.json").write_text(json.dumps({
         "image": "examples/cafe.png", "original": original, "automaticTranslation": raw,
-        "editedForAudio": "Uma xícara de café sobre uma mesa.", "wavDecoded": True, "audioLanguages": ["pt-BR", "en-US"],
+        "editedForAudio": "Uma xícara de café sobre uma mesa.", "wavDecoded": True, "audioLanguages": ["pt-BR", "en-US"], "englishFromEditedPortuguese": spoken_english, "englishReviewedBeforeNewWav": revised_english,
         "contextChange": ["ATV-01", "DEC-01"], "noHit": True, "mobileNoHorizontalOverflow": True,
         "fixedExamples": 6, "firstRunGuideCanBeDismissedAndReopened": True,
         "uploadedPhotoNotRestoredAfterReload": True,

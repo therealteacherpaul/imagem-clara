@@ -93,3 +93,16 @@ texto revisado e que **Inglês** envia a descrição original. Os dois áudios
 carregaram e os downloads foram decodificados; não houve chamada externa
 da página. [Registro do teste](evidencias/browser-audio-bilingue.json) ·
 [Captura dos dois botões](evidencias/interface-audio-bilingue.png).
+
+## Áudio em inglês a partir da revisão
+
+No navegador, confirmei que o botão Português lê o campo atual e que o
+botão Inglês envia esse campo ao tradutor local PT-BR → EN. O texto
+traduzido aparece num campo editável. Ao corrigi-lo, uma nova síntese
+lê a revisão inglesa, sem mudar o português nem a legenda original.
+Mudar o texto em português invalida o áudio e o rascunho inglês anteriores.
+
+O teste verificou os três envios (português, inglês automático e inglês
+revisado) e carregou os WAVs reais em Docker. O teste de API também
+recusou texto vazio ou acima do limite para a tradução.
+[Registro do navegador](evidencias/browser-audio-texto-revisado.json).
