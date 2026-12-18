@@ -118,3 +118,12 @@ decoração retornaram HTTP 200 sem ficha e com a referência geral do W3C.
 Já duas entradas fora dos valores aceitos, uma no contexto e outra na
 pergunta, retornaram HTTP 400 em teste direto de API. Não foram tratadas
 como lacunas do catálogo.
+
+## Instalação a partir do ZIP público
+
+Baixei o ZIP do commit `779c34d` sem login, extraí em pasta nova e usei
+um projeto Docker separado, com volume vazio para os modelos. O teste no
+Mac Apple Silicon passou com duas fotos, descrição, tradução nas duas
+direções, WAV nos dois idiomas e consulta ao SQLite. O Docker reaproveitou
+o cache local de build; o volume de modelos foi preparado do zero.
+[Saída do teste](evidencias/download-publico-smoke.json).

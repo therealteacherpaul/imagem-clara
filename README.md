@@ -22,6 +22,8 @@ Em **Sobre e como usar**, explico os limites: o modelo pode errar ou inventar de
 
 ### Docker Compose
 
+[Baixe o ZIP da versão de entrega](https://github.com/therealteacherpaul/imagem-clara/archive/refs/heads/feat/biblioteca-e-guia.zip), extraia no disco interno e abra o terminal na pasta extraída. Não precisa de login no GitHub nem de chave de API.
+
 Requisitos: Docker Engine com Compose v2, espaço para build e conexão à internet **na primeira preparação**. Os modelos não vão para um provedor de inferência. A interface abre apenas no próprio computador.
 
 ```sh

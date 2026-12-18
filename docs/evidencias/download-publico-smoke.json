@@ -1,0 +1,137 @@
+{
+  "health": {
+    "ok": true,
+    "modelFiles": true,
+    "audio": true,
+    "device": "cpu"
+  },
+  "descriptions": [
+    {
+      "image": "cafe.png",
+      "httpMs": 20221,
+      "original": "a cup of coffee sitting on a table",
+      "translated": "uma xícara de café sentado numa mesa",
+      "sourceLanguage": "en",
+      "targetLanguage": "pt-BR",
+      "times": {
+        "captionMs": 9799,
+        "translationMs": 10276,
+        "totalMs": 20076
+      },
+      "nodePeakRssKiB": 1500896
+    },
+    {
+      "image": "cafe.png",
+      "httpMs": 9493,
+      "original": "a cup of coffee sitting on a table",
+      "translated": "uma xícara de café sentado numa mesa",
+      "sourceLanguage": "en",
+      "targetLanguage": "pt-BR",
+      "times": {
+        "captionMs": 9015,
+        "translationMs": 334,
+        "totalMs": 9349
+      },
+      "nodePeakRssKiB": 1500896
+    },
+    {
+      "image": "chelsea.png",
+      "httpMs": 1642,
+      "original": "a cat with a green and white stripe on it's face",
+      "translated": "um gato com uma faixa verde e branca na face",
+      "sourceLanguage": "en",
+      "targetLanguage": "pt-BR",
+      "times": {
+        "captionMs": 1120,
+        "translationMs": 370,
+        "totalMs": 1490
+      },
+      "nodePeakRssKiB": 1500896
+    }
+  ],
+  "invalid": {
+    "unsupported media": 415,
+    "invalid image": 400,
+    "invalid context": 400,
+    "blank audio": 400,
+    "overlong audio": 400,
+    "blank edited text": 400,
+    "overlong edited text": 400,
+    "unsupported audio language": 400,
+    "invalid audio language type": 400,
+    "oversized upload": 413
+  },
+  "guidance": [
+    {
+      "httpMs": 17,
+      "valid": true,
+      "found": true,
+      "id": "ATV-01",
+      "answer": "Descreva o que o aluno precisa observar para realizar a atividade. Deixe de fora os detalhes que não ajudam a entender a instrução.",
+      "source": {
+        "label": "W3C WAI · Imagens informativas",
+        "url": "https://www.w3.org/WAI/tutorials/images/informative/"
+      },
+      "context": "A imagem é parte da atividade",
+      "question": "O que incluir na descrição?"
+    },
+    {
+      "httpMs": 4,
+      "valid": true,
+      "found": true,
+      "id": "DEC-01",
+      "answer": "Se a imagem só enfeita e não comunica conteúdo da atividade, não é necessário criar uma descrição para a versão final do material.",
+      "source": {
+        "label": "W3C WAI · Imagens decorativas",
+        "url": "https://www.w3.org/WAI/tutorials/images/decorative/"
+      },
+      "context": "A imagem só enfeita o material",
+      "question": "O que incluir na descrição?"
+    },
+    {
+      "httpMs": 5,
+      "valid": true,
+      "found": true,
+      "id": "ATV-02",
+      "answer": "Se a atividade depende de comparar a posição ou a cor dos objetos, inclua essa informação. Exemplo: uma caneca vermelha à esquerda e uma azul à direita. Confira se essa relação realmente aparece na foto.",
+      "source": {
+        "label": "W3C WAI · Imagens informativas",
+        "url": "https://www.w3.org/WAI/tutorials/images/informative/"
+      },
+      "context": "A imagem é parte da atividade",
+      "question": "Preciso mencionar posição ou cor?"
+    },
+    {
+      "httpMs": 7,
+      "valid": true,
+      "found": false,
+      "answer": "Não há orientação cadastrada para esta combinação. Escolha outra pergunta ou consulte a referência geral.",
+      "source": {
+        "label": "W3C WAI · Tutorial de imagens",
+        "url": "https://www.w3.org/WAI/tutorials/images/"
+      },
+      "context": "A imagem só enfeita o material",
+      "question": "Preciso mencionar posição ou cor?"
+    }
+  ],
+  "differentPhotosDifferentCaptions": true,
+  "audio": {
+    "seconds": 2.33,
+    "rateHz": 22050,
+    "bytes": 102956,
+    "httpMs": 2970,
+    "synthesisMs": 2753,
+    "ttsPeakRssKiB": 179628
+  },
+  "reverseTranslation": {
+    "editedPortuguese": "Uma xícara branca e azul com café, sobre um pequeno prato.",
+    "spokenEnglish": "A white and blue cup with coffee, on a small plate.",
+    "httpMs": 31273
+  },
+  "englishAudio": {
+    "seconds": 3.1,
+    "rateHz": 22050,
+    "bytes": 136748,
+    "httpMs": 3341
+  }
+}
