@@ -17,7 +17,7 @@ Num estudo com crianças aprendendo inglês, [Emirmustafaoğlu e Gökmen (2015)]
 
 ## Como planejei e montei o app
 
-Organizei a experiência em dois blocos. No primeiro, escolho um dos seis exemplos ou envio uma foto JPEG/PNG. O app gera a descrição em inglês e a tradução em português. Posso corrigir a tradução e gerar o áudio em português a partir da versão revisada, ou ouvir a descrição original em inglês. As fotos enviadas ficam só na sessão e não são arquivadas. Um guia rápido, que pode ser pulado e reaberto, explica o fluxo e seus limites.
+Organizei a experiência em dois blocos. No primeiro, escolho um dos seis exemplos ou envio uma foto JPEG/PNG. O app gera a descrição em inglês e a tradução em português. O botão **Português** lê o texto atual do campo editável, já com as minhas correções. O botão **Inglês** lê apenas a legenda original gerada pela IA. Ele não traduz o texto que editei de volta para o inglês. As fotos enviadas ficam só na sessão e não são arquivadas. Um guia rápido, que pode ser pulado e reaberto, explica o fluxo e seus limites.
 
 No React, mostro a prévia e os resultados. No Node.js, preparo a imagem com Sharp e uso Transformers.js com dois modelos ONNX quantizados: ViT-GPT2 para a descrição e Marian OPUS-MT para traduzir de inglês para português do Brasil. No Flask, o Piper gera o WAV com as vozes faber (PT-BR) e lessac (EN-US). Mantive uma só direção de tradução e execução local em CPU para não depender de GPU nem de uma API paga.
 

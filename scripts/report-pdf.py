@@ -120,7 +120,7 @@ if a.cup_screenshots:
     story.append(table)
 if a.corrected_screenshot:
     story.extend([PageBreak(), mount("Apêndice · Revisão do teste 2", "h"),
-                  mount("A descrição original, “a plate of food on a table”, continuou visível. Corrigi apenas o campo editável em português para “Uma xícara branca e azul com café, sobre um pires.” e gerei o áudio com o texto revisado."),
+                  mount("A descrição original, “a plate of food on a table”, continuou visível. Corrigi apenas o campo editável em português para “Uma xícara branca e azul com café, sobre um pires.” e gerei o áudio em Português. Se eu clicasse em Inglês, ouviria a legenda original errada: o botão não traduz de volta o texto revisado."),
                   KeepTogether([
                       Image(str(a.corrected_screenshot), width=470, height=555, kind="proportional"),
                       Spacer(1, 5),

@@ -47,6 +47,11 @@ scripts/start-native.sh
 
 Abra **http://127.0.0.1:3000**. A interface e a API ficam no Node (3000); o Gunicorn serve Flask no endereço local de áudio (5001). O script encerra os dois processos ao parar. É possível configurar `MODEL_DIR` nos dois serviços e `TTS_URL`, `HOST` e `PORT` no Node quando executados diretamente.
 
+### Qual texto cada botão lê?
+
+- **Português:** lê o conteúdo atual do campo editável, incluindo as correções feitas antes de gerar o áudio.
+- **Inglês:** lê a descrição original gerada pela IA. Não traduz de volta o que foi digitado em português. Se a legenda original estiver errada, o áudio em inglês vai repetir esse erro.
+
 ### Experiência de avaliação
 
 1. Escolha **Xícara de café** na biblioteca ou envie uma foto JPEG ou PNG de até 8 MB. Clique em **Gerar descrição e tradução**.
