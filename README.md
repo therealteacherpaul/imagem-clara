@@ -4,7 +4,7 @@
 
 Webapp local que transforma uma imagem didática em **descrição em inglês, tradução editável em português e áudio em PT-BR ou inglês dos EUA**. Uma segunda área consulta orientações de acessibilidade de acordo com a função da imagem no material.
 
-[Como testar](#como-testar) · [Arquitetura](#arquitetura) · [Modelos e fontes](docs/modelos-e-fontes.md) · [Evidências e limites](docs/validacao.md) · [Demo técnica (34 s)](docs/evidencias/demo-tecnica.mp4) · [Levar pro Mac](docs/migracao-mac.md)
+[Como testar](#como-testar) · [Arquitetura](#arquitetura) · [Modelos e fontes](docs/modelos-e-fontes.md) · [Evidências e limites](docs/validacao.md) · [Demo técnica (37 s)](docs/evidencias/demo-tecnica.mp4) · [Levar pro Mac](docs/migracao-mac.md)
 
 ![ViraFrase em execução: foto do café, descrição em inglês, revisão em português, player de áudio e consulta de orientação com fonte](docs/evidencias/interface-audio-bilingue.png)
 
@@ -94,4 +94,4 @@ O Compose roda dois serviços de aplicação e um preparador que sai após baixa
 
 ## Limites e fase seguinte
 
-O app não certifica acessibilidade; a descrição automática precisa de revisão. A versão inicial cobre inglês e português do Brasil, com as duas direções de tradução e duas vozes locais. Fotos escuras, imagens com texto e cenas com vários objetos podem gerar legendas incompletas ou imprecisas. Não há câmera ao vivo, microfone, contas de usuário nem hospedagem pública. A prioridade é uma instalação limpa verificada e a captura do pitch a partir dessa versão.
+O app não certifica acessibilidade; a descrição automática precisa de revisão. A versão inicial cobre inglês e português do Brasil, com as duas direções de tradução e duas vozes locais. Fotos escuras, imagens com texto e cenas com vários objetos podem gerar legendas incompletas ou imprecisas. Não há câmera ao vivo, microfone, contas de usuário nem hospedagem pública. Veja o [roteiro do pitch](docs/roteiro-pitch.md) e o [registro da decisão de identidade](docs/decisoes/02-identidade-virafrase.md).

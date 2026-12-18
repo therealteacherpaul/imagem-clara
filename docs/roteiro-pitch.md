@@ -1,17 +1,55 @@
-# ViraFrase | Guia de gravação do pitch
+# ViraFrase | Roteiro do pitch
 
-**Meta:** aproximadamente 3min30s, abaixo dos 4 minutos. Grave a interface de verdade e narre com tua voz. Não apresente medições novas ou execução Docker como comprovadas enquanto não forem testadas no ambiente final.
+Duração: 3min48s. A edição com falas é o guia; a versão limpa recebe a própria narração. Deixe os trechos de áudio real do app sem fala por cima.
 
-| Janela | Mostrar | Fala-guia |
-| --- | --- | --- |
-| 0:00–0:23 | Nome, curso e tela inicial | Olá, eu sou Paulo Ricardo Takara Stefens, do curso de Inteligência Artificial e Automação da UniFECAF. Quando preparo um material de aula, uma foto pode ser importante para a atividade ou só decorar a página. A descrição precisa levar essa diferença em conta. |
-| 0:23–0:48 | Duas áreas do app | No ViraFrase, separei o que o modelo vê na foto da orientação sobre como revisar a descrição. Assim dá pra ouvir o rascunho em português e decidir o que realmente interessa pro material. |
-| 0:48–1:16 | Diagrama do README | O React envia o arquivo ao Node. O Transformers.js executa ViT-GPT2 pra descrever a imagem e Marian pra traduzir. O Node consulta SQLite e, quando eu peço áudio, encaminha ao Flask o texto revisado em português ou a tradução dele para inglês. O Piper gera um WAV, que volta ao navegador. |
-| 1:16–2:15 | Enviar foto, gerar, revisar, tocar áudio | Vou enviar uma foto que não vem com legenda pronta. O modelo descreveu uma xícara numa mesa e a tradução ficou literal. Vou trocar a expressão por “uma xícara de café sobre uma mesa”. Agora o Flask gera o áudio com o texto revisado. [Deixe tocar o WAV, sem falar por cima.] |
-| 2:15–2:58 | Consultar atividade → decorativa → sem registro | Agora mantenho a mesma foto. Quando a imagem faz parte de uma atividade, a base orienta que eu descreva o que ajuda o aluno a resolver a tarefa. Quando marco como decorativa, o resultado muda. Se essa combinação ainda não está cadastrada, o app avisa em vez de inventar um resultado. |
-| 2:58–3:31 | Voltar ao README, evidências e limites | Usei modelos públicos quantizados e processei em CPU. A documentação separa a primeira execução da repetida e registra onde o modelo falhou. O projeto inclui os serviços em Docker, as instruções e os exemplos. Quero evoluir a base depois, sem deixar a revisão humana de lado. |
-| 3:31–3:40 | Fechamento | Obrigado. O código, o README e as evidências estão no repositório da entrega. |
+**0:00–0:07** · Olá, eu sou [nome do apresentador].
 
-O Docker já foi validado em Apple Silicon. Se couber, mostre o teste limpo brevemente. Acrescente o link do GitHub só depois da publicação.
+**0:07–0:15** · Este é o ViraFrase, meu projeto de IA Generativa Avançada na UniFECAF.
 
-**Na demonstração da correção:** gere o áudio em Português. O botão Inglês traduz a mesma correção e mostra a frase em inglês. Se a tradução errar, revise o texto inglês e gere o áudio novamente. A legenda inicial permanece como referência.
+**0:15–0:24** · Quando preparo uma aula de inglês, a foto já está ali. A frase que o aluno vai entender, não.
+
+**0:24–0:34** · Pra descrever um objeto, preciso escolher palavras simples e incluir só o detalhe que faz diferença na atividade.
+
+**0:34–0:43** · A ideia foi dar ao professor um rascunho, não uma resposta pronta.
+
+**0:43–0:52** · Ele pode conferir o inglês, revisar o português e ouvir a frase nos dois idiomas.
+
+**0:52–1:03** · Comecei pelo fluxo principal: receber uma foto, gerar uma descrição, traduzir o texto e devolver o áudio.
+
+**1:03–1:14** · O React monta a tela. No Node, rodam o ViT-GPT2 e o Marian. No Flask, o Piper gera o áudio.
+
+**1:14–1:22** · No app, posso usar um exemplo ou enviar minha própria foto. Escolhi começar pela xícara preta.
+
+**1:22–1:30** · O modelo acertou a xícara e o café, mas descreveu mal a posição da flor.
+
+**1:30–1:39** · Na segunda foto, mais aberta, o modelo chamou a xícara de um prato de comida.
+
+**1:39–1:50** · O erro já estava na descrição em inglês. A tradução para o português só repetiu o problema.
+
+**1:50–1:59** · Eu mantenho o original na tela e corrijo o campo em português: uma xícara branca e azul com café.
+
+**1:59–2:09** · Acrescento que ela está sobre um pires. Agora o áudio em português vai ler a frase que revisei.
+
+**2:09–2:14** · [Pausa na narração. Ouve o áudio em português.]
+
+**2:14–2:24** · No começo, o botão Inglês lia a legenda errada. Mudei o fluxo: agora ele traduz o português revisado.
+
+**2:24–2:35** · A tradução ainda errou pires. Corrijo para saucer no campo em inglês e gero o áudio de novo, sem mexer no português.
+
+**2:35–2:40** · [Pausa na narração. Ouve o áudio em inglês.]
+
+**2:40–2:48** · A consulta ao SQLite é separada: escolho o contexto da aula e a pergunta.
+
+**2:48–2:57** · Quando a foto faz parte da atividade, a ficha diz pra destacar o que o aluno precisa observar.
+
+**2:57–3:05** · Mudo só o contexto pra decoração e a orientação muda, com a referência do W3C.
+
+**3:05–3:13** · Quando não existe ficha, o app avisa que não encontrou. Ele não inventa uma resposta.
+
+**3:13–3:21** · Usei modelos quantizados para rodar em CPU. O Docker empacota o app e baixa os modelos.
+
+**3:21–3:29** · Baixei o ZIP público e testei a instalação no Mac. O README mostra como reproduzir o teste.
+
+**3:29–3:39** · O principal aprendizado foi que uma frase fluente pode estar errada. Por isso, deixei o professor no controle da revisão.
+
+**3:39–3:48** · Numa próxima versão, eu testaria com turmas reais e permitiria guardar fotos autorizadas pra montar uma biblioteca própria.
