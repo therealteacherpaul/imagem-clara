@@ -29,7 +29,7 @@ No segundo bloco, escolho como a imagem será usada e o que quero saber. O SQLit
 
 **Com registro:** na pergunta “O que incluir na descrição?”, o contexto “A imagem é parte da atividade” retorna **ATV-01**: destacar o que o aluno precisa observar. Sem trocar a pergunta nem a foto, mudar para “A imagem só enfeita o material” retorna **DEC-01**: se a imagem não comunica conteúdo necessário, não precisa de descrição para a versão final do material.
 
-**Sem registro:** “A imagem complementa uma explicação” + “Preciso mencionar posição ou cor?” não tem ficha. A mesma pergunta também não tem ficha no contexto decorativo. Isso não quer dizer que posição e cor nunca importem; quer dizer que a base não tem uma orientação cadastrada para essas combinações.
+**Sem registro:** “A imagem complementa uma explicação” + “Preciso mencionar posição ou cor?” não tem ficha. A mesma pergunta também não tem ficha no contexto decorativo. Isso não quer dizer que posição e cor nunca importem; quer dizer que a base não tem uma orientação cadastrada para essas combinações. Testei as nove combinações no navegador e incluí a matriz e os prints no apêndice.
 
 ![Figura 2. Consultas reais: à esquerda, orientação encontrada; à direita, combinação sem registro e referência geral.](evidencias/sqlite-comparacao.png)
 

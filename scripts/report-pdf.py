@@ -1,5 +1,6 @@
 """Export the academic delivery PDF from its versioned source (reportlab required)."""
 import argparse
+import json
 from io import BytesIO
 from pathlib import Path
 import re
@@ -23,6 +24,7 @@ p.add_argument("--cup-screenshots", nargs=2, type=Path, metavar=("PRETA", "BRANC
 p.add_argument("--corrected-screenshot", type=Path, help="Print opcional da revisão manual no app.")
 p.add_argument("--translation-error-screenshot", type=Path,
                help="Print opcional da tradução automática antes da revisão do inglês.")
+p.add_argument("--sqlite-matrix", type=Path, help="Matriz JSON e capturas de uma execução de scripts/sqlite-matrix.py.")
 a = p.parse_args()
 for face, file in zip(("body", "strong"), a.font_names):
     pdfmetrics.registerFont(TTFont(face, str(a.fonts / file)))
@@ -134,6 +136,48 @@ if a.corrected_screenshot:
                       Image(str(a.corrected_screenshot), width=470, height=555, kind="proportional"),
                       Spacer(1, 5),
                       mount("Teste 2 após revisão manual. O player mostra o áudio em inglês gerado a partir da revisão.", "small")])])
+if a.sqlite_matrix:
+    matrix = json.loads(a.sqlite_matrix.read_text(encoding="utf-8"))
+    rows = matrix["rows"]
+    assert len(rows) == 9 and matrix["withRecord"] == 7 and matrix["withoutRecord"] == 2
+    assert all(r["httpStatus"] == 200 and r["valid"] for r in rows)
+    assert all(i["httpStatus"] == 400 for i in matrix["invalid"])
+    columns = ("incluir", "posicao", "alt")
+    context_ids = ("atividade", "apoio", "decorativa")
+    labels = {"atividade": "Parte da atividade", "apoio": "Complementa uma explicação", "decorativa": "Só enfeita o material"}
+    lookup = {(r["contextId"], r["questionId"]): r for r in rows}
+    sr = lambda label: mount(label, "small")
+    grid = [[sr("**Como a imagem será usada**"), sr("**O que incluir?**"), sr("**Posição ou cor?**"), sr("**Texto alternativo?**")]]
+    for context in context_ids:
+        grid.append([sr(labels[context]), *(sr(lookup[context, q].get("id") or "Sem ficha") for q in columns)])
+    table = Table(grid, colWidths=[171, 112, 110, 114])
+    table.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, 0), light), ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, light]),
+        ("LINEBELOW", (0, 0), (-1, -1), .45, light), ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+        ("TOPPADDING", (0, 0), (-1, -1), 9), ("BOTTOMPADDING", (0, 0), (-1, -1), 7),
+    ]))
+    story.extend([PageBreak(), mount("Apêndice · Matriz completa do SQLite", "h"),
+                  mount("Testei no navegador as três perguntas em cada um dos três contextos, sem precisar subir uma imagem. As nove combinações são válidas: sete retornaram a ficha com a fonte e duas retornaram “Sem registro para esta consulta” com a referência geral do W3C."),
+                  table, Spacer(1, 10),
+                  mount("Como diferenciei ausência de erro de entrada", "h"),
+                  mount("**Com ficha:** HTTP 200, found: true, código e fonte da orientação. **Sem ficha:** HTTP 200, found: false, sem inventar resposta. Por exemplo, “Preciso mencionar posição ou cor?” não tem ficha nos contextos de apoio e decoração."),
+                  mount("**Entrada inválida:** um contexto ou uma pergunta fora da lista não aparece nas opções da tela. Testei dois envios diretamente à API; ambos retornaram HTTP 400 com a mensagem “Escolha um contexto e uma pergunta da lista.”.")])
+    for context in context_ids:
+        group = [lookup[context, q] for q in columns]
+        story.extend([PageBreak(), mount("Apêndice · " + labels[context], "h"),
+                      mount(group[0]["context"] + ". Abaixo estão as três respostas reais do aplicativo.", "small")])
+        for r in group:
+            answer = a.sqlite_matrix.parent / r["answerScreenshot"]
+            with Raster.open(answer) as img:
+                flat = img.convert("RGB")
+                flat.thumbnail((1000, 410), Raster.Resampling.LANCZOS)
+                buf = BytesIO()
+                flat.save(buf, format="PNG", optimize=True)
+                buf.seek(0)
+            status = "Com ficha " + r["id"] if r["found"] else "Sem ficha cadastrada"
+            story.append(KeepTogether([Spacer(1, 7),
+                                      mount("**" + r["question"] + "** · " + status, "p"),
+                                      Image(buf, width=490, height=147, kind="proportional")]))
 dest = Path(a.out)
 dest.parent.mkdir(parents=True, exist_ok=True)
 doc = SimpleDocTemplate(str(dest), pagesize=A4, leftMargin=44, rightMargin=44, topMargin=43, bottomMargin=55,
