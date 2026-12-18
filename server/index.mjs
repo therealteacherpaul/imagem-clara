@@ -2,7 +2,7 @@ import express from 'express';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createGuidanceDb } from './guidance.mjs';
-import { caption, translate, checkModels, ImageError } from './models.mjs';
+import { caption, translate, translateToEnglish, checkModels, ImageError } from './models.mjs';
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 const tts = (process.env.TTS_URL || 'http://127.0.0.1:5001').replace(/\/$/, '');
@@ -53,6 +53,21 @@ app.post('/api/describe', (req, res, next) => {
     if (err instanceof ImageError) return res.status(400).json({ error: err.message });
     next(err);
   } finally { busy = false; }
+});
+app.post('/api/translate-to-english', async (req, res, next) => {
+  const value = inputText(req.body?.text, 700);
+  if (!value) return res.status(400).json({ error: 'Digite um texto em português de até 700 caracteres.' });
+  if (busy) return delayError(res);
+  busy = true;
+  try {
+    const english = await translateToEnglish(value);
+    if (!inputText(english, 700)) return res.status(400).json({ error: 'A tradução ficou longa demais para o áudio. Encurte o texto revisado.' });
+    res.json({ english });
+  } catch (err) {
+    next(err);
+  } finally {
+    busy = false;
+  }
 });
 app.post('/api/speak', async (req, res) => {
   const value = inputText(req.body?.text, 700);

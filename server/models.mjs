@@ -6,6 +6,7 @@ import { existsSync } from 'node:fs';
 export const MODEL_ROOT = resolve(process.env.MODEL_DIR || '.runtime/models');
 export const VISION = 'Xenova/vit-gpt2-image-captioning';
 export const TRANS = 'Xenova/opus-mt-en-ROMANCE';
+export const TRANS_EN = 'Xenova/opus-mt-ROMANCE-en';
 env.allowLocalModels = true;
 env.allowRemoteModels = false;
 env.localModelPath = MODEL_ROOT;
@@ -13,12 +14,12 @@ env.useFSCache = false;
 if (env.backends.onnx?.logLevel !== undefined) env.backends.onnx.logLevel = 'error';
 
 export function checkModels() {
-  return [VISION, TRANS].every(id => ['config.json', 'tokenizer.json',
+  return [VISION, TRANS, TRANS_EN].every(id => ['config.json', 'tokenizer.json',
     'onnx/encoder_model_quantized.onnx', 'onnx/decoder_model_merged_quantized.onnx']
     .every(file => existsSync(join(MODEL_ROOT, id, file))));
 }
 
-let captioner, translator;
+let captioner, translator, translatorEn;
 function load(task, id) {
   return pipeline(task, id, { device: 'cpu', dtype: 'q8', session_options: {
     executionProviders: ['cpu'], intraOpNumThreads: 2, interOpNumThreads: 1,
@@ -59,5 +60,15 @@ export async function translate(en) {
   const out = await model('>>pt_BR<< ' + en, { max_new_tokens: 80, num_beams: 1, do_sample: false });
   const text = out[0]?.translation_text?.trim();
   if (!text) throw new Error('Translation model returned empty text');
+  return text;
+}
+
+export async function translateToEnglish(pt) {
+  translatorEn ??= load('translation', TRANS_EN).catch(e => { translatorEn = undefined; throw e; });
+  const model = await translatorEn;
+  // ROMANCE-en has only one target language; it does not need a target prefix.
+  const out = await model(pt, { max_new_tokens: 400, num_beams: 1, do_sample: false });
+  const text = out[0]?.translation_text?.trim();
+  if (!text) throw new Error('English translation model returned empty text');
   return text;
 }

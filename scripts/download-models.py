@@ -6,9 +6,11 @@ import subprocess
 
 CAPTION = "Xenova/vit-gpt2-image-captioning"
 TRANSLATION = "Xenova/opus-mt-en-ROMANCE"
+TRANSLATION_EN = "Xenova/opus-mt-ROMANCE-en"
 REVISIONS = {
     CAPTION: "077550ae0729f9af280c9d885ea9b0380fc8e815",
     TRANSLATION: "9d2ba69ac80c8e8453c3d9a1e2323a0e7b8ca3cd",
+    TRANSLATION_EN: "f60feaabe8bb435a5871e7702b25f53a01e770f8",
     "rhasspy/piper-voices": "614fc090ceb399b07c52e6c9e4c8cc6523a44b9f",
 }
 COMMON = ["config.json", "generation_config.json", "tokenizer.json", "tokenizer_config.json",
@@ -44,7 +46,8 @@ def main():
     jobs = []
     if args.group in ("all", "vision-text"):
         for repo, files in [(CAPTION, COMMON + ["preprocessor_config.json", "vocab.json"]),
-                            (TRANSLATION, COMMON + ["source.spm", "target.spm", "vocab.json"])]:
+                            (TRANSLATION, COMMON + ["source.spm", "target.spm", "vocab.json"]),
+                            (TRANSLATION_EN, COMMON + ["source.spm", "target.spm", "vocab.json"])]:
             jobs.extend((repo, f, root / repo / f) for f in files)
     if args.group in ("all", "voice"):
         for directory, model, card in VOICES:
