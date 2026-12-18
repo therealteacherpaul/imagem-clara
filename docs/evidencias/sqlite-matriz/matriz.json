@@ -1,0 +1,178 @@
+{
+  "rows": [
+    {
+      "valid": true,
+      "found": true,
+      "id": "ATV-01",
+      "answer": "Descreva o que o aluno precisa observar para realizar a atividade. Deixe de fora os detalhes que não ajudam a entender a instrução.",
+      "source": {
+        "label": "W3C WAI · Imagens informativas",
+        "url": "https://www.w3.org/WAI/tutorials/images/informative/"
+      },
+      "context": "A imagem é parte da atividade",
+      "question": "O que incluir na descrição?",
+      "contextId": "atividade",
+      "questionId": "incluir",
+      "httpStatus": 200,
+      "fullScreenshot": "atividade-incluir.png",
+      "answerScreenshot": "atividade-incluir-resposta.png"
+    },
+    {
+      "valid": true,
+      "found": true,
+      "id": "ATV-02",
+      "answer": "Se a atividade depende de comparar a posição ou a cor dos objetos, inclua essa informação. Exemplo: uma caneca vermelha à esquerda e uma azul à direita. Confira se essa relação realmente aparece na foto.",
+      "source": {
+        "label": "W3C WAI · Imagens informativas",
+        "url": "https://www.w3.org/WAI/tutorials/images/informative/"
+      },
+      "context": "A imagem é parte da atividade",
+      "question": "Preciso mencionar posição ou cor?",
+      "contextId": "atividade",
+      "questionId": "posicao",
+      "httpStatus": 200,
+      "fullScreenshot": "atividade-posicao.png",
+      "answerScreenshot": "atividade-posicao-resposta.png"
+    },
+    {
+      "valid": true,
+      "found": true,
+      "id": "ATV-03",
+      "answer": "Sim, quando a imagem transmite informação necessária para resolver a atividade. A descrição deve comunicar essa informação sem depender de olhar a foto.",
+      "source": {
+        "label": "W3C WAI · Tutorial de imagens",
+        "url": "https://www.w3.org/WAI/tutorials/images/"
+      },
+      "context": "A imagem é parte da atividade",
+      "question": "Precisa de texto alternativo?",
+      "contextId": "atividade",
+      "questionId": "alt",
+      "httpStatus": 200,
+      "fullScreenshot": "atividade-alt.png",
+      "answerScreenshot": "atividade-alt-resposta.png"
+    },
+    {
+      "valid": true,
+      "found": true,
+      "id": "APO-01",
+      "answer": "Destaque a informação que a imagem acrescenta à explicação. Se o texto ao lado já transmite exatamente a mesma informação, evite repetir todos os detalhes.",
+      "source": {
+        "label": "W3C WAI · Imagens informativas",
+        "url": "https://www.w3.org/WAI/tutorials/images/informative/"
+      },
+      "context": "A imagem complementa uma explicação",
+      "question": "O que incluir na descrição?",
+      "contextId": "apoio",
+      "questionId": "incluir",
+      "httpStatus": 200,
+      "fullScreenshot": "apoio-incluir.png",
+      "answerScreenshot": "apoio-incluir-resposta.png"
+    },
+    {
+      "valid": true,
+      "found": false,
+      "answer": "Não há orientação cadastrada para esta combinação. Escolha outra pergunta ou consulte a referência geral.",
+      "source": {
+        "label": "W3C WAI · Tutorial de imagens",
+        "url": "https://www.w3.org/WAI/tutorials/images/"
+      },
+      "context": "A imagem complementa uma explicação",
+      "question": "Preciso mencionar posição ou cor?",
+      "contextId": "apoio",
+      "questionId": "posicao",
+      "httpStatus": 200,
+      "fullScreenshot": "apoio-posicao.png",
+      "answerScreenshot": "apoio-posicao-resposta.png"
+    },
+    {
+      "valid": true,
+      "found": true,
+      "id": "APO-03",
+      "answer": "Depende do que a imagem acrescenta. Se traz informação que não está no texto, descreva o essencial. Se apenas repete integralmente a explicação, revise se ela precisa de uma descrição própria.",
+      "source": {
+        "label": "W3C WAI · Tutorial de imagens",
+        "url": "https://www.w3.org/WAI/tutorials/images/"
+      },
+      "context": "A imagem complementa uma explicação",
+      "question": "Precisa de texto alternativo?",
+      "contextId": "apoio",
+      "questionId": "alt",
+      "httpStatus": 200,
+      "fullScreenshot": "apoio-alt.png",
+      "answerScreenshot": "apoio-alt-resposta.png"
+    },
+    {
+      "valid": true,
+      "found": true,
+      "id": "DEC-01",
+      "answer": "Se a imagem só enfeita e não comunica conteúdo da atividade, não é necessário criar uma descrição para a versão final do material.",
+      "source": {
+        "label": "W3C WAI · Imagens decorativas",
+        "url": "https://www.w3.org/WAI/tutorials/images/decorative/"
+      },
+      "context": "A imagem só enfeita o material",
+      "question": "O que incluir na descrição?",
+      "contextId": "decorativa",
+      "questionId": "incluir",
+      "httpStatus": 200,
+      "fullScreenshot": "decorativa-incluir.png",
+      "answerScreenshot": "decorativa-incluir-resposta.png"
+    },
+    {
+      "valid": true,
+      "found": false,
+      "answer": "Não há orientação cadastrada para esta combinação. Escolha outra pergunta ou consulte a referência geral.",
+      "source": {
+        "label": "W3C WAI · Tutorial de imagens",
+        "url": "https://www.w3.org/WAI/tutorials/images/"
+      },
+      "context": "A imagem só enfeita o material",
+      "question": "Preciso mencionar posição ou cor?",
+      "contextId": "decorativa",
+      "questionId": "posicao",
+      "httpStatus": 200,
+      "fullScreenshot": "decorativa-posicao.png",
+      "answerScreenshot": "decorativa-posicao-resposta.png"
+    },
+    {
+      "valid": true,
+      "found": true,
+      "id": "DEC-03",
+      "answer": "Para uma imagem realmente decorativa em HTML, use texto alternativo vazio (alt=\"\"). Se ela transmite conteúdo, reavalie a classificação antes de deixar a descrição vazia.",
+      "source": {
+        "label": "W3C WAI · Imagens decorativas",
+        "url": "https://www.w3.org/WAI/tutorials/images/decorative/"
+      },
+      "context": "A imagem só enfeita o material",
+      "question": "Precisa de texto alternativo?",
+      "contextId": "decorativa",
+      "questionId": "alt",
+      "httpStatus": 200,
+      "fullScreenshot": "decorativa-alt.png",
+      "answerScreenshot": "decorativa-alt-resposta.png"
+    }
+  ],
+  "invalid": [
+    {
+      "case": "Contexto fora da lista",
+      "payload": {
+        "context": "outro",
+        "question": "incluir"
+      },
+      "httpStatus": 400,
+      "error": "Escolha um contexto e uma pergunta da lista."
+    },
+    {
+      "case": "Pergunta fora da lista",
+      "payload": {
+        "context": "atividade",
+        "question": "outra"
+      },
+      "httpStatus": 400,
+      "error": "Escolha um contexto e uma pergunta da lista."
+    }
+  ],
+  "withRecord": 7,
+  "withoutRecord": 2,
+  "environment": "Chrome no macOS; aplicativo em Docker local"
+}

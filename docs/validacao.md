@@ -106,3 +106,15 @@ O teste verificou os três envios (português, inglês automático e inglês
 revisado) e carregou os WAVs reais em Docker. O teste de API também
 recusou texto vazio ou acima do limite para a tradução.
 [Registro do navegador](evidencias/browser-audio-texto-revisado.json).
+
+## Cobertura de todas as combinações no SQLite
+
+O [teste de interface e API](../scripts/sqlite-matrix.py) percorreu as
+nove combinações sem enviar foto, verificou o status HTTP e a presença,
+o código e a fonte das fichas, e capturou a tela real a cada consulta.
+O [registro da matriz](evidencias/sqlite-matriz/matriz.json) identifica
+cada print pelo nome do arquivo. As opções de posição/cor em apoio e
+decoração retornaram HTTP 200 sem ficha e com a referência geral do W3C.
+Já duas entradas fora dos valores aceitos, uma no contexto e outra na
+pergunta, retornaram HTTP 400 em teste direto de API. Não foram tratadas
+como lacunas do catálogo.
