@@ -51,7 +51,7 @@ A disponibilidade binária dos serviços em **ARM64** foi conferida à parte, se
 
 ## Gravação técnica
 
-[Captura real do navegador (34 s)](evidencias/demo-tecnica.mp4), sem narração. O áudio que se ouve é o WAV produzido pelo próprio serviço de voz. A sequência inclui upload novo, legenda, tradução, edição, áudio, troca de contexto e consulta sem ficha. [Marcações de tempo](evidencias/demo-timeline.json). A captura é evidência técnica, não substitui o pitch acadêmico.
+[Captura real do navegador (37 s)](evidencias/demo-tecnica.mp4), sem narração. O áudio que se ouve é o WAV produzido pelo próprio serviço de voz. A sequência inclui upload novo, legenda, tradução, edição, áudio, troca de contexto e consulta sem ficha. [Marcações de tempo](evidencias/demo-timeline.json). A captura é evidência técnica, não substitui o pitch acadêmico.
 
 ## Docker no Mac Apple Silicon
 
