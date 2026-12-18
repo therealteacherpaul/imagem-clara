@@ -51,4 +51,4 @@ Antes de disponibilizar o app para outros professores, eu testaria o fluxo com t
 
 [Transformers.js](https://huggingface.co/docs/transformers.js/index) · [ViT-GPT2](https://huggingface.co/Xenova/vit-gpt2-image-captioning) · [Marian OPUS-MT](https://huggingface.co/Helsinki-NLP/opus-mt-en-ROMANCE) · [Piper](https://github.com/OHF-Voice/piper1-gpl) · [Docker Compose](https://docs.docker.com/compose/)
 
-[README e código do projeto (GitHub, acesso restrito).](https://github.com/therealteacherpaul/imagem-clara/tree/feat/biblioteca-e-guia)
+[README e código do projeto (GitHub, acesso público).](https://github.com/therealteacherpaul/imagem-clara/tree/feat/biblioteca-e-guia)
