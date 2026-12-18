@@ -52,6 +52,8 @@ Abra **http://127.0.0.1:3000**. A interface e a API ficam no Node (3000); o Guni
 - **Português:** lê o conteúdo atual do campo editável, incluindo as correções feitas antes de gerar o áudio.
 - **Inglês:** traduz localmente o texto atual do campo editável para inglês e gera o áudio com essa tradução. A frase narrada aparece abaixo dos botões. Se a tradução errar, edite esse campo e clique em **Gerar áudio com este inglês**. A legenda original fica visível para comparação e não é usada pelo botão.
 
+[Por que os dois textos ficaram editáveis: teste da xícara e decisão de implementação](docs/decisoes/01-revisao-nos-dois-idiomas.md).
+
 ### Experiência de avaliação
 
 1. Escolha **Xícara de café** na biblioteca ou envie uma foto JPEG ou PNG de até 8 MB. Clique em **Gerar descrição e tradução**.

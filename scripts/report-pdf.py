@@ -120,7 +120,7 @@ if a.cup_screenshots:
     story.append(table)
 if a.corrected_screenshot:
     story.extend([PageBreak(), mount("Apêndice · Revisão do teste 2", "h"),
-                  mount("A descrição original, “a plate of food on a table”, continuou visível. Corrigi apenas o campo editável em português para “Uma xícara branca e azul com café, sobre um pires.” e gerei o áudio a partir da revisão. O botão Inglês traduziu a revisão, mas errou “pires”. Corrigi o inglês para “A white and blue cup of coffee on a saucer.” e gerei o áudio de novo, sem alterar o português."),
+                  mount("A descrição original, “a plate of food on a table”, continuou visível. Primeiro, corrigi o campo editável em português para “Uma xícara branca e azul com café, sobre um pires.” e gerei o áudio a partir da revisão. O botão Inglês traduziu a revisão, mas errou “pires”. Corrigi o inglês para “A white and blue cup of coffee on a saucer.” e gerei o áudio de novo, sem alterar o português."),
                   KeepTogether([
                       Image(str(a.corrected_screenshot), width=470, height=555, kind="proportional"),
                       Spacer(1, 5),
