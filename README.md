@@ -92,6 +92,24 @@ Navegador · React
 
 O Compose roda dois serviços de aplicação e um preparador que sai após baixar os pesos. A escolha por Transformers.js no Node reduz diferenças de navegador e concentra a medição em CPU. A rubrica prefere inferência de visão no navegador, mas não a exige. Usamos arquivos quantizados, limite de imagem, carregamento sob demanda e um processamento de visão por vez.
 
+## Evidências do aplicativo
+
+Capturas do ViraFrase em execução na versão de entrega.
+
+### Guia de primeiro acesso
+
+![Guia rápido aberto sobre a biblioteca do ViraFrase](docs/evidencias/guia-primeiro-acesso.png)
+
+### Consulta ao SQLite: ficha encontrada
+
+![Consulta válida no contexto atividade, com orientação ATV-01 e fonte W3C](docs/evidencias/sqlite-matriz/atividade-incluir.png)
+
+### Consulta ao SQLite: combinação válida sem ficha
+
+![Consulta válida no contexto decoração, sem registro e com referência geral do W3C](docs/evidencias/sqlite-matriz/decorativa-posicao.png)
+
+A [demonstração técnica](docs/evidencias/demo-tecnica.mp4) mostra o fluxo em movimento. A [validação documentada](docs/validacao.md) explica os testes e seus limites.
+
 ## Limites e fase seguinte
 
 O app não certifica acessibilidade; a descrição automática precisa de revisão. A versão inicial cobre inglês e português do Brasil, com as duas direções de tradução e duas vozes locais. Fotos escuras, imagens com texto e cenas com vários objetos podem gerar legendas incompletas ou imprecisas. Não há câmera ao vivo, microfone, contas de usuário nem hospedagem pública. Veja o [roteiro do pitch](docs/roteiro-pitch.md) e o [registro da decisão de identidade](docs/decisoes/02-identidade-virafrase.md).
