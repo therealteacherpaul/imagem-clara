@@ -41,7 +41,7 @@ function QuickGuide({ dialog, onClose }) {
       <ol className="steps">
         <li><strong>Escolhe uma imagem.</strong> Usa um exemplo pronto ou envia uma foto JPEG/PNG de até 8 MB.</li>
         <li><strong>Gera e confere o texto.</strong> O app descreve a imagem em inglês e traduz o rascunho para português. Corrige o que não bate com a foto.</li>
-        <li><strong>Ouve ou baixa o áudio.</strong> Ouve o português revisado ou a descrição original em inglês.</li>
+        <li><strong>Ouve ou baixa o áudio.</strong> Os dois áudios partem do texto revisado. Para o inglês, o app traduz esse texto antes de ler.</li>
       </ol>
       <p className="subtle">A IA pode inventar detalhes. A consulta de orientação é separada e depende do contexto que tu selecionares.</p>
       <form method="dialog" className="guide-actions">
@@ -61,7 +61,7 @@ function About() {
         <h3>O que faz</h3>
         <ul>
           <li>Traz seis imagens prontas na biblioteca. Também podes usar uma foto tua na sessão, sem adicioná-la à biblioteca.</li>
-          <li>Descreve em inglês, traduz para português e gera áudio em português a partir do texto revisado ou em inglês a partir da descrição original.</li>
+          <li>Descreve em inglês, traduz para português e gera áudio em português ou em inglês a partir do texto revisado. A legenda original fica visível para comparação.</li>
           <li>Consulta orientações e fontes de acordo com o contexto da aula e a pergunta que tu escolheres.</li>
         </ul>
       </div>
@@ -86,6 +86,7 @@ function App() {
   const preview = useObjectUrl(file);
   const [result, setResult] = useState(null);
   const [draft, setDraft] = useState('');
+  const [spokenEnglish, setSpokenEnglish] = useState('');
   const [audio, setAudio] = useState(null);
   const audioUrl = useObjectUrl(audio?.blob);
   const [stage, setStage] = useState('');
@@ -117,7 +118,7 @@ function App() {
   }
 
   function resetPhoto() {
-    setResult(null); setDraft(''); setAudio(null); setFile(null); setPhotoError('');
+    setResult(null); setDraft(''); setSpokenEnglish(''); setAudio(null); setFile(null); setPhotoError('');
     setActiveExample('');
   }
 
@@ -150,7 +151,7 @@ function App() {
 
   async function describe() {
     if (!file || stage) return;
-    setPhotoError(''); setResult(null); setDraft(''); setAudio(null); setStage('descrição');
+    setPhotoError(''); setResult(null); setDraft(''); setSpokenEnglish(''); setAudio(null); setStage('descrição');
     try {
       const response = await request('/api/describe', { method: 'POST', headers: { 'Content-Type': file.type }, body: file });
       const data = await response.json();
@@ -160,11 +161,21 @@ function App() {
   }
 
   async function speak(language) {
-    const speechText = language === 'en-US' ? result?.original : draft;
-    if (!speechText?.trim() || stage) return;
-    setPhotoError(''); setAudio(null); setStage('áudio');
-    try { setAudio({ language, blob: await (await request('/api/speak', jsonPost({ text: speechText, language }))).blob() }); }
-    catch (err) { setPhotoError(err.message); }
+    const revised = draft.trim();
+    if (!revised || stage) return;
+    setPhotoError(''); setAudio(null);
+    setStage(language === 'en-US' ? 'tradução do áudio' : 'áudio');
+    try {
+      let speechText = revised;
+      if (language === 'en-US') {
+        const response = await request('/api/translate-to-english', jsonPost({ text: revised }));
+        const { english } = await response.json();
+        speechText = english;
+        setSpokenEnglish(english);
+        setStage('áudio');
+      }
+      setAudio({ language, blob: await (await request('/api/speak', jsonPost({ text: speechText, language }))).blob() });
+    } catch (err) { setPhotoError(err.message); }
     finally { setStage(''); }
   }
 
@@ -218,16 +229,22 @@ function App() {
           {result && <div className="outputs">
             <p className="field-title">Descrição original · inglês</p><p className="English" lang="en">{result.original}</p>
             <label htmlFor="draft" className="inputlabel">Tradução editável · português</label>
-            <textarea id="draft" value={draft} disabled={!!stage} onChange={e => { setDraft(e.target.value); if (audio?.language === 'pt-BR') setAudio(null); }}
+            <textarea id="draft" value={draft} disabled={!!stage} onChange={e => { setDraft(e.target.value); setSpokenEnglish(''); setAudio(null); }}
               rows="3" maxLength="700" />
             <fieldset className="voice-options">
               <legend className="field-title">Gerar áudio em:</legend>
               <div className="row">
                 <button type="button" className="secondary" disabled={!draft.trim() || !!stage} onClick={() => speak('pt-BR')}><span aria-hidden="true">🇧🇷</span> Português</button>
-                <button type="button" className="secondary" disabled={!result.original || !!stage} onClick={() => speak('en-US')}><span aria-hidden="true">🇺🇸</span> Inglês</button>
+                <button type="button" className="secondary" disabled={!draft.trim() || !!stage} onClick={() => speak('en-US')}><span aria-hidden="true">🇺🇸</span> Inglês</button>
               </div>
             </fieldset>
+            <p className="subtle">Em inglês, o áudio lê a tradução do teu texto revisado, não a descrição original.</p>
             <span className="timing" aria-label="Tempo de processamento">Descrição: {(result.times.totalMs / 1000).toFixed(1).replace('.', ',')} s</span>
+            {stage === 'tradução do áudio' && <p className="state" role="status">Traduzindo o texto revisado para o inglês.</p>}
+            {spokenEnglish && <div className="spoken-english" aria-live="polite">
+              <p className="field-title">Texto da narração em inglês</p>
+              <p lang="en">{spokenEnglish}</p>
+            </div>}
             {stage === 'áudio' && <p className="state" role="status">Gerando áudio no serviço local.</p>}
             {audio && audioUrl && <div className="listen">
               <p className="field-title">Áudio em {audio.language === 'en-US' ? 'inglês' : 'português'}</p>

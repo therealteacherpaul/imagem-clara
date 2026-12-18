@@ -75,3 +75,5 @@ footer{font-size:.82rem;color:var(--muted);padding:20px 0 30px}
 .voice-options{margin:10px 0 5px;padding:0;border:0;min-width:0}
 .voice-options .row{margin:0}
 .voice-options button span{margin-right:3px}
+.spoken-english{margin:10px 0;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#f6faf5}
+.spoken-english p:last-child{margin:0}
